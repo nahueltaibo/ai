@@ -7,6 +7,7 @@
       "name": "nahuel-ai",
       "source": "./",
       "description": "Shared agent skills: pr-demo-video.",
+      "license": "MIT",
       "skills": ["./skills/pr-demo-video"]
     }
   ]
