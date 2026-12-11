@@ -13,7 +13,7 @@ Every PR that changes something visible gets a short narrated video (30 to 90 s)
 
 - Claude Code plugin: `DEMO="${CLAUDE_PLUGIN_ROOT}/skills/pr-demo-video"`
 - Copilot (CLI plugin, `gh skill install`, or `~/.copilot/skills`): the skill's own folder, e.g. `DEMO=~/.copilot/skills/pr-demo-video`
-- If you can't find the folder (or the scripts aren't in it): `git clone --depth 1 https://github.com/nahueltaibo/ai ~/.cache/nahuel-ai 2>/dev/null || git -C ~/.cache/nahuel-ai pull -q; DEMO=~/.cache/nahuel-ai/skills/pr-demo-video`
+- If you can't find the folder (or the scripts aren't in it): `git clone --depth 1 https://github.com/nahueltaibo/ai ~/.cache/taibo-ai 2>/dev/null || git -C ~/.cache/taibo-ai pull -q; DEMO=~/.cache/taibo-ai/skills/pr-demo-video`
 
 ```bash
 "$DEMO/setup.sh"   # once per machine: venv in ~/.cache/pr-demo-video/venv + Kokoro model (~350 MB), about a minute

@@ -1,13 +1,12 @@
 {
-  "name": "nahuel-ai",
+  "name": "taibo-ai",
   "owner": { "name": "Nahuel Taibo" },
-  "description": "Nahuel's shared agent skills.",
+  "description": "Nahuel Taibo's shared agent plugins.",
   "plugins": [
     {
-      "name": "nahuel-ai",
+      "name": "ai-workflow",
       "source": "./",
-      "description": "Shared agent skills: pr-demo-video.",
-      "license": "MIT",
+      "description": "Skills that work together to build software projects: pr-demo-video.",
       "skills": ["./skills/pr-demo-video"]
     }
   ]
