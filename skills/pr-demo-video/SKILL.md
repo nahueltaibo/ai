@@ -9,10 +9,11 @@ Every PR that changes something visible gets a short narrated video (30 to 90 s)
 
 ## Tool
 
-`make_demo.py` and `setup.sh` sit next to this SKILL.md. Set `DEMO` to this folder:
+`make_demo.py` and `setup.sh` sit next to this SKILL.md. Set `DEMO` to the folder this SKILL.md was loaded from:
 
-- Claude Code plugin install: `DEMO="${CLAUDE_PLUGIN_ROOT}/.github/skills/pr-demo-video"`
-- Anywhere else (cloud session, Copilot, a repo without the plugin): `git clone --depth 1 https://github.com/nahueltaibo/ai ~/.cache/nahuel-ai 2>/dev/null || git -C ~/.cache/nahuel-ai pull -q; DEMO=~/.cache/nahuel-ai/.github/skills/pr-demo-video`
+- Claude Code plugin: `DEMO="${CLAUDE_PLUGIN_ROOT}/skills/pr-demo-video"`
+- Copilot (CLI plugin, `gh skill install`, or `~/.copilot/skills`): the skill's own folder, e.g. `DEMO=~/.copilot/skills/pr-demo-video`
+- If you can't find the folder (or the scripts aren't in it): `git clone --depth 1 https://github.com/nahueltaibo/ai ~/.cache/nahuel-ai 2>/dev/null || git -C ~/.cache/nahuel-ai pull -q; DEMO=~/.cache/nahuel-ai/skills/pr-demo-video`
 
 If the current repo has its own `tools/demo-video/`, use that instead.
 

@@ -7,7 +7,7 @@
       "name": "nahuel-ai",
       "source": "./",
       "description": "Shared agent skills: pr-demo-video.",
-      "skills": ["./.github/skills/pr-demo-video"]
+      "skills": ["./skills/pr-demo-video"]
     }
   ]
 }
