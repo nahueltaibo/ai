@@ -6,7 +6,7 @@ Shared agent plugins, published as the `taibo-ai` marketplace.
 
 Skills that work together to build software projects.
 
-| Skill | What it does | What it does |
+| Skill | What it does |
 | --- | --- |
 | `pr-demo-video` | Records a short narrated demo video while testing a PR and links it in the PR body |
 
