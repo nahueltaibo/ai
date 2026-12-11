@@ -15,28 +15,26 @@ Every PR that changes something visible gets a short narrated video (30 to 90 s)
 - Copilot (CLI plugin, `gh skill install`, or `~/.copilot/skills`): the skill's own folder, e.g. `DEMO=~/.copilot/skills/pr-demo-video`
 - If you can't find the folder (or the scripts aren't in it): `git clone --depth 1 https://github.com/nahueltaibo/ai ~/.cache/nahuel-ai 2>/dev/null || git -C ~/.cache/nahuel-ai pull -q; DEMO=~/.cache/nahuel-ai/skills/pr-demo-video`
 
-If the current repo has its own `tools/demo-video/`, use that instead.
-
 ```bash
 "$DEMO/setup.sh"   # once per machine: venv in ~/.cache/pr-demo-video/venv + Kokoro model (~350 MB), about a minute
 ```
 
-Needs Python 3.10+ and ffmpeg. On Windows the venv python is `Scripts/python.exe`.
+Needs Python 3.10+ and ffmpeg. On Windows the venv python is `Scripts/python.exe`. The model goes to `~/.cache/kokoro`; set `KOKORO_DIR` to reuse one you already have.
 
 ## 1. Record while testing
 
 Record on the device itself; computer-use screenshots never reach disk. Keep captures out of git (`.qa-capture/` in `.git/info/exclude`).
 
-- Windows: `ffmpeg -f gdigrab -framerate 15 -offset_x X -offset_y Y -video_size WxH -i desktop -c:v libx264 -preset ultrafast -crf 20 -pix_fmt yuv420p -t SECS rec.mkv`. GPU-drawn windows record white with `-i title=...`, so grab the screen rectangle and don't move the window. From a cloud thread, start it in a Remote Control session right before driving with computer use.
-- Linux or Xvfb: `ffmpeg -f x11grab -framerate 12 -i $DISPLAY rec.mkv`.
-- Android: `adb shell screenrecord --time-limit 170 /sdcard/rec.mp4`, then `adb pull` (3 min cap per recording).
+- Windows: `ffmpeg -f gdigrab -framerate 15 -offset_x X -offset_y Y -video_size WxH -i desktop -c:v libx264 -preset ultrafast -crf 20 -pix_fmt yuv420p -t SECS rec.mkv`. GPU-drawn windows record white with `-i title=...`, so grab the screen rectangle and don't move the window. Use `.mkv` so a killed recording still plays. From a cloud thread, start it in a Remote Control session, drive the app with computer use, stop the session, then copy the file with the folder tools. Computer use hides other apps, so start recording right before you drive, not minutes ahead.
+- Linux or Xvfb: `ffmpeg -f x11grab -framerate 12 -i $DISPLAY rec.mkv`, or `import -window root shot.png` for stills.
+- Android: `adb shell screenrecord --time-limit 170 /sdcard/rec.mp4`, then `adb pull` (3 min cap per recording), or `adb exec-out screencap -p > shot.png` for stills.
 - Web apps: Playwright `recordVideo: { dir }` on the browser context, or `page.screenshot()` for stills.
 
 Cut a clip: `ffmpeg -ss 00:01:12 -to 00:01:20 -i rec.mkv -an -c:v libx264 -crf 22 clip.mp4`. Grab a still: `ffmpeg -ss 00:01:12 -i rec.mkv -frames:v 1 shot.png`.
 
 ## 2. Storyboard
 
-`storyboard.json` next to the media:
+`storyboard.json` next to the media ([a real one](examples/pr80-storyboard.json)):
 
 ```json
 {
@@ -62,7 +60,7 @@ One scene per thing to see. A still stays up as long as its line; a clip plays t
 ffmpeg -ss 5 -i out/demo.mp4 -frames:v 1 check.png   # look at a frame before publishing
 ```
 
-It writes `out/demo.mp4`, `out/demo.vtt` and `out/index.html`.
+It writes `out/demo.mp4` (1080p, H.264 + AAC), `out/demo.vtt` (captions) and `out/index.html` (player, transcript with jump buttons, PR link, notes).
 
 ## 4. Publish and link
 
