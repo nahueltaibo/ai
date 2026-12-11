@@ -6,7 +6,7 @@ Usage:
 
 The storyboard lists scenes in order. Each scene shows an image or a clip
 while Kokoro reads its line. See SKILL.md next to this file for the format
-and for how to publish the result as a Claude artifact.
+and publish.sh for linking the result in the PR.
 """
 from __future__ import annotations
 
@@ -188,8 +188,8 @@ def main() -> None:
     shutil.rmtree(work, ignore_errors=True)
     size = video.stat().st_size / 1e6
     print(f"Wrote {video} ({t:.0f} s, {size:.1f} MB), demo.vtt and index.html")
-    if size > 30:
-        print("Warning: over 30 MB; artifacts take at most 32 MiB per file. Raise -crf or trim scenes.")
+    if size > 10:
+        print("Note: over 10 MB; publish.sh will re-encode to 720p to fit GitHub's attachment limit.")
 
 
 def write_page(out: Path, sb: dict, cues: list) -> None:

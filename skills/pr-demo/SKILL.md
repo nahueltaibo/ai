@@ -9,7 +9,7 @@ Every PR that changes something visible gets a short narrated video (30 to 90 s)
 
 ## Tool
 
-`make_demo.py` and `setup.sh` sit next to this SKILL.md. Set `DEMO` to the folder this SKILL.md was loaded from:
+`make_demo.py`, `setup.sh` and `publish.sh` sit next to this SKILL.md. Set `DEMO` to the folder this SKILL.md was loaded from:
 
 - Claude Code plugin: `DEMO="${CLAUDE_PLUGIN_ROOT}/skills/pr-demo"`
 - Copilot (CLI plugin, `gh skill install`, or `~/.copilot/skills`): the skill's own folder, e.g. `DEMO=~/.copilot/skills/pr-demo`
@@ -70,13 +70,18 @@ It writes `out/demo.mp4` (1080p, H.264 + AAC), `out/demo.vtt` (captions) and `ou
 
 ## 4. Publish and link
 
-Preferred: artifacts `publish_files` with `index.html`, `demo.mp4`, `demo.vtt` (served under those names), title `PR <n> demo: <title>`, icon `video`. Private, up to 32 MiB per file, deletable after review.
-
-Fallback when there are no artifact tools: upload to the repo's `qa-demos` prerelease, never the git tree.
+Open the PR first, and never put videos in the git tree. `publish.sh` uploads the video and puts a marked demo block (video plus a collapsed transcript) at the top of the PR body, replacing any earlier one. Run it from inside the PR's repo:
 
 ```bash
-gh release view qa-demos >/dev/null 2>&1 || gh release create qa-demos --prerelease --title "QA demo videos" --notes "PR demo videos. Safe to delete."
-cp out/demo.mp4 pr-<n>-demo.mp4 && gh release upload qa-demos pr-<n>-demo.mp4 --clobber
+bash "$DEMO/publish.sh" --pr <n> --out out
 ```
 
-Then add near the top of the PR body: `**Demo:** [PR <n> demo video](<link>) (1 min, narrated)`.
+- `PUBLISHED: <destination> <url or path>`: done. Pass any `NOTE:` lines on to the user (for example a fallback to the release because gh was too old or the video too big).
+- `NEEDS_DESTINATION` (exit 3): no destination is saved yet. Ask the user once, using the choices it prints, with `pr-attachment` as the recommendation, and whether the choice is for this repo only or every repo. Save it, then run the publish command again:
+
+```bash
+bash "$DEMO/publish.sh" --set pr-attachment            # this repo (stored in .git/config, never committed)
+bash "$DEMO/publish.sh" --set pr-attachment --global   # every repo
+```
+
+Destinations: `pr-attachment` (plays inline in the PR, needs gh 2.99+, re-encodes to 720p to fit the attachment limit, else falls back to `release`), `release` (link to the repo's `qa-demos` prerelease), `local:<folder>` (copies to `<folder>/pr-<n>/`, PR untouched), `command:<cmd>` (runs `<cmd> <video>` and links the URL it prints last; for S3, R2, Drive and so on). The choice lives in git config `pr-demo.destination`; `PR_DEMO_DEST` overrides it for one run. The attachment limit is 10 MB (GitHub Free); on a paid plan run `git config --global pr-demo.maxmb 100`. `bash "$DEMO/publish.sh" --show` prints what is in effect.
