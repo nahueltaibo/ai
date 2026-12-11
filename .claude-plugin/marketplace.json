@@ -1,0 +1,13 @@
+{
+  "name": "nahuel-ai",
+  "owner": { "name": "Nahuel Taibo" },
+  "description": "Nahuel's shared agent skills.",
+  "plugins": [
+    {
+      "name": "nahuel-ai",
+      "source": "./",
+      "description": "Shared agent skills: pr-demo-video.",
+      "skills": ["./.github/skills/pr-demo-video"]
+    }
+  ]
+}
