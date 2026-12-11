@@ -1,5 +1,5 @@
 ---
-name: pr-demo-video
+name: pr-demo
 description: Use when opening or updating a pull request that changes anything a user can see or hear, in any repo, to record a short narrated demo video and link it in the PR.
 ---
 
@@ -11,12 +11,12 @@ Every PR that changes something visible gets a short narrated video (30 to 90 s)
 
 `make_demo.py` and `setup.sh` sit next to this SKILL.md. Set `DEMO` to the folder this SKILL.md was loaded from:
 
-- Claude Code plugin: `DEMO="${CLAUDE_PLUGIN_ROOT}/skills/pr-demo-video"`
-- Copilot (CLI plugin, `gh skill install`, or `~/.copilot/skills`): the skill's own folder, e.g. `DEMO=~/.copilot/skills/pr-demo-video`
-- If you can't find the folder (or the scripts aren't in it): `git clone --depth 1 https://github.com/nahueltaibo/ai ~/.cache/taibo-ai 2>/dev/null || git -C ~/.cache/taibo-ai pull -q; DEMO=~/.cache/taibo-ai/skills/pr-demo-video`
+- Claude Code plugin: `DEMO="${CLAUDE_PLUGIN_ROOT}/skills/pr-demo"`
+- Copilot (CLI plugin, `gh skill install`, or `~/.copilot/skills`): the skill's own folder, e.g. `DEMO=~/.copilot/skills/pr-demo`
+- If you can't find the folder (or the scripts aren't in it): `git clone --depth 1 https://github.com/nahueltaibo/ai ~/.cache/taibo-ai 2>/dev/null || git -C ~/.cache/taibo-ai pull -q; DEMO=~/.cache/taibo-ai/skills/pr-demo`
 
 ```bash
-"$DEMO/setup.sh"   # once per machine: venv in ~/.cache/pr-demo-video/venv + Kokoro model (~350 MB), about a minute
+"$DEMO/setup.sh"   # once per machine: venv in ~/.cache/pr-demo/venv + Kokoro model (~350 MB), about a minute
 ```
 
 Needs Python 3.10+ and ffmpeg. On Windows the venv python is `Scripts/python.exe`. The model goes to `~/.cache/kokoro`; set `KOKORO_DIR` to reuse one you already have.
@@ -56,7 +56,7 @@ One scene per thing to see. A still stays up as long as its line; a clip plays t
 ## 3. Build and check
 
 ```bash
-~/.cache/pr-demo-video/venv/bin/python "$DEMO/make_demo.py" storyboard.json
+~/.cache/pr-demo/venv/bin/python "$DEMO/make_demo.py" storyboard.json
 ffmpeg -ss 5 -i out/demo.mp4 -frames:v 1 check.png   # look at a frame before publishing
 ```
 

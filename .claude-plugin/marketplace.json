@@ -6,8 +6,8 @@
     {
       "name": "ai-workflow",
       "source": "./",
-      "description": "Skills that work together to build software projects: pr-demo-video.",
-      "skills": ["./skills/pr-demo-video"]
+      "description": "Skills that work together to build software projects: pr-demo.",
+      "skills": ["./skills/pr-demo"]
     }
   ]
 }

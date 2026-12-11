@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Installs the demo-video tools into ~/.cache/pr-demo-video/venv and fetches the Kokoro model (~350 MB).
+# Installs the demo-video tools into ~/.cache/pr-demo/venv and fetches the Kokoro model (~350 MB).
 set -euo pipefail
-VENV="${DEMO_VENV:-$HOME/.cache/pr-demo-video/venv}"
+VENV="${DEMO_VENV:-$HOME/.cache/pr-demo/venv}"
 command -v ffmpeg >/dev/null || { echo "Install ffmpeg first (apt install ffmpeg / winget install Gyan.FFmpeg)"; exit 1; }
 [ -x "$VENV/bin/python" ] || [ -x "$VENV/Scripts/python.exe" ] || python3 -m venv "$VENV"
 PY="$VENV/bin/python"; [ -x "$PY" ] || PY="$VENV/Scripts/python.exe"
