@@ -11,13 +11,7 @@ It renders the slides, runs the clips, then hands the storyboard to the `pr-demo
 
 ## Publishing
 
-Videos stay out of git. They live on the `site-media` release, and the Pages workflow downloads them into `site/media/` on every deploy:
-
-```bash
-gh release upload site-media demos/out/*.mp4 demos/out/*.vtt demos/out/*.jpg demos/out/*.png --clobber
-```
-
-Then redeploy with `gh workflow run pages.yml`, since uploading assets doesn't trigger it. To preview locally, copy `demos/out/*` into `site/media/` and serve `site/` with `python -m http.server`.
+Videos stay out of git. The Pages workflow runs `build.sh` on every deploy and copies `demos/out/` into `site/media/`, so a change here goes live when it lands on `main`. To preview locally, copy `demos/out/*` into `site/media/` and serve `site/` with `python -m http.server`.
 
 ## Notes
 
