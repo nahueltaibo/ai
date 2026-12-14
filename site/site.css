@@ -1,0 +1,84 @@
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 var(--body); }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--workflow); outline-offset: 3px; border-radius: 2px; }
+code { font-family: var(--mono); font-size: .86em; background: rgba(23,32,28,.07); padding: 1px 6px; border-radius: 4px; }
+pre { font-family: var(--mono); font-variant-ligatures: none; margin: 0; }
+h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -0.02em; }
+
+.top, main, .bottom { max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 48px); }
+.top { display: flex; justify-content: space-between; gap: 16px; padding-top: 22px; padding-bottom: 22px; font-size: 16px; }
+.top .me { font-family: var(--display); font-weight: 700; font-size: 20px; text-decoration: none; }
+
+/* hero: a big condensed headline, then two short paragraphs and the plugin index */
+.hero { padding: clamp(40px, 8vw, 110px) 0 clamp(48px, 7vw, 96px); display: grid; gap: 40px; }
+.hero h1 { font-size: clamp(56px, 11vw, 168px); line-height: .88; font-weight: 800; font-stretch: 78%; max-width: 11ch; }
+.hero-body { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 980px; }
+.lede { margin: 0; font-size: 20px; max-width: 46ch; }
+.index { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 980px; margin-top: 8px; }
+.plugin-col { border-left: 10px solid var(--accent); padding: 4px 0 4px 20px; }
+.plugin-col.workflow, .plugin.workflow { --accent: var(--workflow); }
+.plugin-col.home, .plugin.home { --accent: var(--home); }
+.plugin-name { font-family: var(--display); font-weight: 700; font-size: 30px; text-decoration: none; color: var(--accent); }
+.plugin-col p { margin: 0 0 8px; color: var(--mute); }
+.plugin-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.plugin-col li a { font-family: var(--mono); font-size: 16px; }
+
+/* a plugin: the same left stripe the videos use */
+.plugin { position: relative; padding: 64px 0 24px clamp(22px, 3vw, 40px); border-left: 14px solid var(--accent); margin-bottom: 48px; }
+.plugin-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px 48px; align-items: end; padding-bottom: 40px; border-bottom: 2px solid var(--ink); }
+.plugin-head h2 { font-size: clamp(48px, 7vw, 96px); line-height: .9; font-weight: 800; font-stretch: 80%; color: var(--accent); grid-column: 1 / -1; }
+.plugin-head p { margin: 0; max-width: 52ch; font-size: 19px; }
+.install { position: relative; }
+.install pre { background: var(--code-bg); color: var(--code-ink); padding: 16px 92px 16px 18px; border-radius: 8px; font-size: 15px; line-height: 1.6; overflow-x: auto; }
+.install code { background: none; padding: 0; font-size: inherit; }
+.copy { position: absolute; top: 10px; right: 10px; font: 600 14px var(--body); color: var(--code-ink); background: transparent; border: 1px solid #4a5852; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+.copy:hover { border-color: var(--code-ink); }
+
+/* a skill: video and description side by side, before/after underneath */
+.skill { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 28px 44px; padding: 56px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 20px; }
+.skill:last-child { border-bottom: 0; }
+.watch video { width: 100%; aspect-ratio: 16 / 9; display: block; background: var(--ink); border-radius: 10px; }
+.about h3 { font-size: clamp(34px, 4vw, 52px); line-height: 1; font-weight: 700; font-stretch: 85%; margin-bottom: 14px; }
+.about > p { margin: 0 0 18px; font-size: 19px; }
+.about dl { margin: 0 0 18px; display: grid; gap: 10px; }
+.about dt { font-weight: 700; }
+.about dd { margin: 0; color: var(--mute); }
+.src { font-weight: 700; color: var(--accent); }
+
+.ba { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.ba figure { margin: 0; background: var(--sheet); border: 2px solid var(--line); border-radius: 10px; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.ba .before { border-color: color-mix(in srgb, var(--before) 40%, var(--line)); }
+.ba .after { border-color: color-mix(in srgb, var(--after) 40%, var(--line)); }
+.ba figcaption { font-family: var(--display); font-weight: 700; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+.ba figcaption::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: currentColor; }
+.ba .before figcaption { color: var(--before); }
+.ba .after figcaption { color: var(--after); }
+.ba pre { font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ba img { width: 100%; height: auto; max-height: 420px; object-fit: cover; object-position: top center; border-radius: 6px; border: 1px solid var(--line); }
+.ba blockquote { margin: 0; font-size: 18px; }
+.ba figure > p { margin: 0; color: var(--mute); }
+.pr { display: grid; gap: 4px; font: 16px/1.5 system-ui, sans-serif; }
+.pr b { font-size: 17px; }
+.profile { width: 100%; height: auto; max-height: 300px; }
+.profile .part { fill: var(--ink); }
+.profile .bed { stroke: var(--mute); stroke-width: 8; }
+.profile .support { fill: url(#hatch); stroke: var(--before); stroke-width: 3; }
+.profile text { font: 700 34px var(--body); }
+.profile .bad { fill: var(--before); }
+.profile .good { fill: var(--after); }
+
+.also { padding: 56px 0 72px; border-top: 2px solid var(--ink); display: grid; gap: 14px; max-width: 760px; }
+.also h2 { font-size: 40px; font-stretch: 85%; }
+.also p { margin: 0; }
+.bottom { padding-top: 24px; padding-bottom: 40px; color: var(--mute); font-size: 15px; }
+.bottom p { margin: 0; }
+
+@media (max-width: 860px) {
+  .hero-body, .index, .plugin-head, .skill, .ba { grid-template-columns: minmax(0, 1fr); }
+  .plugin { border-left-width: 8px; padding-left: 16px; }
+  .install pre { padding: 50px 18px 16px; }
+}

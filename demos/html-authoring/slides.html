@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../slides.css"></head><body>
+
+<section class="slide title" id="s1">
+  <p class="plugin">ai-workflow</p>
+  <h1>html-authoring</h1>
+  <p class="lede">For specs and reports your agent writes as HTML: the same writing rules, plus diagrams you can actually read.</p>
+</section>
+
+<section class="slide" id="s2">
+  <h2>Big diagrams shrink to nothing</h2>
+  <ul class="points">
+    <li>A good page keeps its text column narrow, around 960 pixels.</li>
+    <li>A Mermaid diagram with fifteen boxes gets squeezed into that column.</li>
+    <li>The labels end up too small to read, and you can't zoom just the diagram.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s3">
+  <h2>What the skill adds to every page</h2>
+  <ul class="points">
+    <li>Colours as tokens, with a dark mode that follows the system or a toggle.</li>
+    <li>Scripts from a CDN at an exact version, so the page keeps working.</li>
+    <li>Every diagram opens in a lightbox with zoom in, zoom out and fit.</li>
+    <li>A check before it's done: serve the page, open the biggest diagram.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s4">
+  <h2>Ask for a doc, get a page</h2>
+  <div class="chat">
+    <div class="you">Write the spec for the sync service as .docs/sync.html</div>
+    <div class="agent">Writing a standalone HTML doc, so html-authoring applies:
+      <ol><li>Draft it with the markdown-authoring rules</li><li>Add the theme tokens and the diagram lightbox</li><li>Serve it locally and open the diagram to check it fits</li></ol></div>
+  </div>
+</section>
+
+<section class="slide" id="s6">
+  <div class="compare tall">
+    <div class="side before"><span class="tag">Without the skill</span><div class="panel img"><img src="slides/before.png" alt=""></div></div>
+    <div class="side after"><span class="tag">With html-authoring</span><div class="panel img"><img src="slides/after.png" alt=""></div></div>
+  </div>
+</section>
+
+<section class="slide install" id="s7">
+  <h2>Install</h2>
+<pre>/plugin marketplace add nahueltaibo/ai
+/plugin install ai-workflow@taibo-ai</pre>
+  <p class="lede">It builds on <code>markdown-authoring</code>, which comes in the same plugin.</p>
+</section>
+</body></html>
