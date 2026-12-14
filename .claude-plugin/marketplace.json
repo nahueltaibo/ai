@@ -1,13 +1,28 @@
 {
   "name": "taibo-ai",
-  "owner": { "name": "Nahuel Taibo" },
+  "owner": {
+    "name": "Nahuel Taibo"
+  },
   "description": "Nahuel Taibo's shared agent plugins.",
   "plugins": [
     {
       "name": "ai-workflow",
       "source": "./",
-      "description": "Skills that work together to build software projects: pr-demo.",
-      "skills": ["./skills/pr-demo"]
+      "description": "Skills that work together to build software projects: pr-demo, markdown-authoring, html-authoring.",
+      "skills": [
+        "./skills/pr-demo",
+        "./skills/markdown-authoring",
+        "./skills/html-authoring"
+      ]
+    },
+    {
+      "name": "ai-home",
+      "source": "./",
+      "description": "Skills for life outside code: grocery-prices, printable-cad.",
+      "skills": [
+        "./skills/grocery-prices",
+        "./skills/printable-cad"
+      ]
     }
   ]
 }
