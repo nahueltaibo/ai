@@ -43,10 +43,10 @@ EOF
 mode=""; PR=""; OUT="out"; GLOBAL=0; SETVAL=""
 while [ $# -gt 0 ]; do
   case "$1" in
-    --show) mode=show ;;
-    --set) mode=set; SETVAL="${2:-}"; shift ;;
+    --show) mode="show" ;;
+    --set) mode="set"; SETVAL="${2:-}"; shift ;;
     --global) GLOBAL=1 ;;
-    --pr) mode=pr; PR="${2:-}"; shift ;;
+    --pr) mode="pr"; PR="${2:-}"; shift ;;
     --out) OUT="${2:-}"; shift ;;
     *) die "unknown argument: $1 (see the top of publish.sh)" ;;
   esac
