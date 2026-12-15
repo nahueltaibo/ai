@@ -1,12 +1,12 @@
 {
   "voice": "af_heart",
   "scenes": [
-    {"image": "slides/s1.png", "say": "PR demo. A skill from the ai-workflow plugin. Your agent records a short narrated video while it tests a pull request, and puts it at the top of the PR."},
+    {"image": "slides/s1.png", "say": "PR demo. Your agent records a short narrated video while it tests a pull request, and puts it at the top of the PR."},
     {"image": "slides/s2.png", "say": "Tested locally doesn't show a reviewer anything. To see a UI change they have to check out the branch and run it, and a screenshot misses motion and sound."},
     {"image": "slides/s3.png", "say": "With this skill, the agent records the screen while it tests. It writes a short storyboard, one scene per thing to see. Kokoro reads the lines right on your machine, ffmpeg builds the video with captions, and a publish script attaches it to the PR."},
     {"image": "slides/s4.png", "say": "Every video on this site was made this way. On the left, part of the storyboard for the grocery video. On the right, the player page it builds, with a transcript you can jump around in."},
     {"image": "slides/s5.png", "say": "You don't have to ask for it. When the agent opens a PR that changes something you can see or hear, it records the demo as part of testing."},
     {"image": "slides/s6.png", "say": "So the reviewer goes from a checkbox that says tested locally, to a video that plays right in the pull request."},
-    {"image": "slides/s7.png", "say": "Install the ai-workflow plugin. The first time it runs, it sets itself up, and only asks before installing system software like ffmpeg."}
+    {"image": "slides/s7.png", "say": "Install the PR demo plugin. The first time it runs, it sets itself up, and only asks before installing system software like ffmpeg."}
   ]
 }

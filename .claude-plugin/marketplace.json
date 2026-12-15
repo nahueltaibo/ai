@@ -3,27 +3,69 @@
   "owner": {
     "name": "Nahuel Taibo"
   },
-  "description": "Nahuel Taibo's shared agent plugins.",
+  "description": "Nahuel Taibo's agent skills, one plugin per skill.",
   "plugins": [
     {
-      "name": "ai-workflow",
-      "source": "./",
-      "description": "Skills that work together to build software projects: pr-demo, markdown-authoring, html-authoring.",
+      "name": "pr-demo",
+      "source": "./skills/pr-demo",
+      "description": "Records a short narrated demo video while the agent tests a PR, and puts it at the top of the PR.",
+      "category": "development",
       "skills": [
-        "./skills/pr-demo",
-        "./skills/markdown-authoring",
-        "./skills/html-authoring"
+        "."
       ]
     },
     {
-      "name": "ai-home",
-      "source": "./",
-      "description": "Skills for life outside code: grocery-prices, printable-cad, plan-trip, trip-routine.",
+      "name": "markdown-authoring",
+      "source": "./skills/markdown-authoring",
+      "description": "Tone, structure and diagram rules so the Markdown an agent writes is short and easy to read.",
+      "category": "development",
       "skills": [
-        "./skills/grocery-prices",
-        "./skills/printable-cad",
-        "./skills/plan-trip",
-        "./skills/trip-routine"
+        "."
+      ]
+    },
+    {
+      "name": "html-authoring",
+      "source": "./skills/html-authoring",
+      "description": "The markdown-authoring rules for standalone HTML docs, plus zoomable Mermaid diagrams. Needs markdown-authoring.",
+      "category": "development",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "grocery-prices",
+      "source": "./skills/grocery-prices",
+      "description": "Tracks what your usual groceries cost and picks the cheapest store, or split of stores, for this week's list.",
+      "category": "productivity",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "printable-cad",
+      "source": "./skills/printable-cad",
+      "description": "Design rules for FDM 3D-printable parts written as build123d code: orientation first, real clearances, fit coupons.",
+      "category": "productivity",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "plan-trip",
+      "source": "./skills/plan-trip",
+      "description": "Plans and prices trips and cruises for your whole party with the trip-builder tool, then checks the top options site by site.",
+      "category": "productivity",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "trip-routine",
+      "source": "./skills/trip-routine",
+      "description": "Nightly unattended trip-builder run: crawls tracked trips, fixes broken sources, and reports what needs you. Needs plan-trip.",
+      "category": "productivity",
+      "skills": [
+        "."
       ]
     }
   ]

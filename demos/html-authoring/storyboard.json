@@ -7,6 +7,6 @@
     {"image": "slides/s4.png", "say": "You just ask for the doc, like the spec for a sync service, as an HTML file."},
     {"clip": "slides/lightbox.webm", "say": "This is the real page it produces. Click the diagram and it opens full screen. Zoom in to read the labels, pan around, fit it back, and press escape to close. It follows dark mode too."},
     {"image": "slides/s6.png", "say": "Side by side. Without the skill, the diagram is squeezed into the column. With it, one click gives you a diagram you can read."},
-    {"image": "slides/s7.png", "say": "It's in the ai-workflow plugin, next to markdown authoring, which it builds on."}
+    {"image": "slides/s7.png", "say": "Install the html authoring plugin. It builds on markdown authoring, and if you don't have that one, it tells you why and how to add it."}
   ]
 }

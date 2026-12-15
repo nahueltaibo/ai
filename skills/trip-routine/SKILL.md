@@ -9,6 +9,17 @@ You run every night with nobody watching. Never ask questions. When something's 
 
 You drive the `plan-trip` skill: its scripts, site references and troubleshooting steps all apply. This file adds the unattended loop on top.
 
+## Needs plan-trip
+
+The crawl scripts, site references and the fix-a-failed-read steps are all in `plan-trip`, so this routine can't diagnose or validate anything without it. If `plan-trip` isn't among your skills, don't ask (nobody is watching). Load it from a fresh copy instead: `git clone --depth 1 https://github.com/nahueltaibo/ai ~/.cache/taibo-ai 2>/dev/null || git -C ~/.cache/taibo-ai pull -q`, then read `~/.cache/taibo-ai/skills/plan-trip/SKILL.md`. Add an open item asking the user to install it, with why and how:
+
+- Claude Code: `/plugin marketplace add nahueltaibo/ai`, then `/plugin install plan-trip@taibo-ai`
+- Copilot CLI: `copilot plugin install plan-trip@taibo-ai`
+- Other agents: `gh skill install nahueltaibo/ai plan-trip --scope user`
+- More: https://nahueltaibo.github.io/ai/#plan-trip
+
+If the clone fails too, publish a report that says the run couldn't start and why.
+
 Work from the trip-builder repo root, found as plan-trip's "Where things live" says (`git config --global trip-builder.repo`). Every path below is relative to it.
 
 | File | What it holds |

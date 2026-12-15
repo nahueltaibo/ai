@@ -1,12 +1,12 @@
 {
   "voice": "af_heart",
   "scenes": [
-    {"image": "slides/s1.png", "say": "Plan trip. A skill from the ai-home plugin that plans and prices a whole trip, dates, flights and resort, for your actual family, then checks the best options by hand."},
+    {"image": "slides/s1.png", "say": "Plan trip. A skill that plans and prices a whole trip, dates, flights and resort, for your actual family, then checks the best options by hand."},
     {"image": "slides/s2.png", "say": "Planning a family trip is a spreadsheet job. Every date pair changes both prices, list prices assume two adults, and a plain agent searches once and quotes the first number it sees."},
     {"image": "slides/s3.png", "say": "With this skill, you say it the way you'd say it to a friend. Ten days in the Caribbean, all inclusive, for the four of us. The agent turns that into a job file, with the kids' ages, the star rating, and how many stops you'll put up with."},
     {"image": "slides/s4.png", "say": "Scripts sweep Google Flights and Hotels for every date pair and destination, and rank them by the family's total. Then the agent opens the top options page by page and checks them on other sites. If a page disagrees with the script, the page wins."},
     {"image": "slides/s5.png", "say": "And it keeps watching. Jobs can run every day, so each trip builds a price history. It tells you when a price really moved, and if you booked with free cancellation, when rebooking would save money. It plans cruises too."},
     {"image": "slides/s6.png", "say": "So instead of one search for two adults, you get a ranked report for your whole family, with every top option checked and linked."},
-    {"image": "slides/s7.png", "say": "It's in the ai-home plugin. It works from a trip builder checkout, and sets one up for you the first time."}
+    {"image": "slides/s7.png", "say": "Install the plan trip plugin. It works from a trip builder checkout, and sets one up for you the first time."}
   ]
 }

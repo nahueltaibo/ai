@@ -201,7 +201,7 @@ If a check disagrees with the script, believe the page. Fix the job filters and 
 
 Offer this when the user wants to watch prices before booking.
 
-- **Schedule:** add the job file to `jobs` in `jobs/schedule.json`. A Claude desktop routine runs the `trip-routine` skill nightly, and that skill runs `scripts/daily-crawl.ps1`, fixes what broke and publishes a routine report.
+- **Schedule:** add the job file to `jobs` in `jobs/schedule.json`. A Claude desktop routine runs the `trip-routine` skill nightly (a separate plugin: if it isn't installed, recommend `/plugin install trip-routine@taibo-ai` or `gh skill install nahueltaibo/ai trip-routine --scope user`, since without it nobody checks the scheduled crawls), and that skill runs `scripts/daily-crawl.ps1`, fixes what broke and publishes a routine report.
 - **Cruise jobs** go in the same list. Each run also re-prices their watched and booked sailings and logs any `PRICE DROP`.
 - **Booked stays** in a resort job get re-priced every run until `cancel_by`, along with the other qualifying resorts for those dates. A `REBOOK` line means one is 3%+ below what was paid.
 - **Each run** crawls in a visible window with `--on-block stop`, re-prices the watchlist, publishes each job's report to one stable link (`--publish --stable`), and writes and publishes `<job>-history.html` to a second one (`--insights`). It logs to `data/logs/`.
