@@ -1,0 +1,65 @@
+name: Pages
+
+# Builds the skill videos from demos/ and publishes site/ to GitHub Pages.
+# The videos are rebuilt here on every deploy, so nothing binary lives in git.
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'demos/**', 'skills/pr-demo/**', '.github/workflows/pages.yml']
+  pull_request:
+    paths: ['site/**', 'demos/**', 'skills/pr-demo/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Pull requests run this too, so a broken video build shows up before merge.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Cache the Kokoro voice model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1.0
+      - name: Install ffmpeg, Playwright and Chromium
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: Build the videos
+        run: bash demos/build.sh
+      - name: Copy them into the site
+        run: |
+          mkdir -p site/media
+          cp demos/out/*.mp4 demos/out/*.vtt demos/out/*.jpg demos/out/*.png site/media/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - id: deploy
+        uses: actions/deploy-pages@v4

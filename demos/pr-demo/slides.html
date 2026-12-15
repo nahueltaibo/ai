@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../slides.css">
+<style>
+  .pr { font: 28px/1.5 system-ui, sans-serif; color: #1f2328; }
+  .pr h4 { font-size: 32px; margin: 0 0 12px; }
+  .pr .box { border: 1px solid #d1d9e0; border-radius: 10px; padding: 24px 28px; background: #fff; height: 100%; }
+  .pr .check { display: flex; gap: 12px; align-items: center; }
+  .pr .check i { width: 26px; height: 26px; border-radius: 5px; background: #1f6feb; display: inline-block; }
+  .pr .video { position: relative; margin: 14px 0; border-radius: 8px; overflow: hidden; }
+  .pr .video img { width: 100%; display: block; }
+  .pr .video::before { content: ""; position: absolute; inset: 0; background: rgba(23,32,28,.35); }
+  .pr .video::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: translate(-30%, -50%); z-index: 1; border-left: 56px solid #fff; border-top: 34px solid transparent; border-bottom: 34px solid transparent; filter: drop-shadow(0 4px 10px rgba(0,0,0,.4)); }
+  .pr details { color: #59636e; }
+  .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 50px; align-items: start; }
+  .split pre { font-size: 23px; }
+</style></head><body>
+
+<section class="slide title" id="s1">
+  <p class="plugin">ai-workflow</p>
+  <h1>pr-demo</h1>
+  <p class="lede">Your agent records a short narrated video while it tests a pull request, and puts it at the top of the PR.</p>
+</section>
+
+<section class="slide" id="s2">
+  <h2>"Tested locally" doesn't show a reviewer anything</h2>
+  <ul class="points">
+    <li>To see a UI change, the reviewer has to check out the branch and run it.</li>
+    <li>Screenshots miss motion, sound and timing.</li>
+    <li>Recording and editing a video by hand takes longer than the fix.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s3">
+  <h2>How it works</h2>
+  <ul class="points">
+    <li>While testing, the agent records the screen: desktop, Android or a browser.</li>
+    <li>It writes a storyboard: one scene per thing to see, one or two lines each.</li>
+    <li>Kokoro reads the lines on your machine. ffmpeg cuts the video and captions.</li>
+    <li><code>publish.sh</code> attaches it to the PR so it plays inline.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s4">
+  <div class="split">
+<pre>{
+  "voice": "af_heart",
+  "scenes": [
+    {"image": "slides/s5.png",
+     "say": "Here's the real
+      output on sample data.
+      Budget Bin is cheapest,
+      but it has no coffee…"},
+    {"image": "slides/s6.png",
+     "say": "So instead of a
+      guess, you get a clear
+      answer…"}
+  ]
+}</pre>
+    <div class="shot"><img src="slides/player.png" alt=""></div>
+  </div>
+  <p class="note">Every video on this site came out of pr-demo. Left: part of a real storyboard. Right: the player page it builds.</p>
+</section>
+
+<section class="slide" id="s5">
+  <h2>You don't have to ask</h2>
+  <div class="chat">
+    <div class="you">Fix the window resize bug and open a PR.</div>
+    <div class="agent">Fixed. Testing it now, and recording while I do:
+      <ol><li>Resize before and after, recorded with ffmpeg</li><li>Storyboard with three scenes, voiced by Kokoro</li><li>Video attached at the top of PR 80</li></ol></div>
+  </div>
+</section>
+
+<section class="slide" id="s6">
+  <div class="compare tall">
+    <div class="side before"><span class="tag">Without the skill</span>
+      <div class="panel pr"><div class="box"><h4>Testing</h4><div class="check"><i></i> Tested locally</div><div class="check"><i></i> Window resizes correctly</div></div></div></div>
+    <div class="side after"><span class="tag">With pr-demo</span>
+      <div class="panel pr"><div class="box"><h4>Demo</h4><div class="video"><img src="../grocery-prices/slides/s1.png" alt=""></div><details><summary>Transcript</summary></details></div></div></div>
+  </div>
+</section>
+
+<section class="slide install" id="s7">
+  <h2>Install</h2>
+<pre>/plugin marketplace add nahueltaibo/ai
+/plugin install ai-workflow@taibo-ai</pre>
+  <p class="lede">The first run sets itself up: a Python venv and a voice model. It asks before installing system software like ffmpeg.</p>
+</section>
+</body></html>
