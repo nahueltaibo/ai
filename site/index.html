@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nahuel Taibo · AI skills</title>
+<meta name="description" content="Open-source skills for Claude Code and GitHub Copilot, each with a short narrated video of what it does.">
+<meta property="og:title" content="Skills I give my AI agents">
+<meta property="og:description" content="Open-source plugins for Claude Code and GitHub Copilot, each skill with a narrated demo video.">
+<meta property="og:image" content="media/pr-demo.jpg">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="me" href="https://github.com/nahueltaibo">Nahuel Taibo</a>
+  <a href="https://github.com/nahueltaibo/ai">Source on GitHub</a>
+</header>
+
+<main>
+<section class="hero">
+  <h1>Skills I give my AI agents</h1>
+  <div class="hero-body">
+    <p class="lede">A skill is a short set of instructions, sometimes with a script, that teaches a coding agent to do one job the way I'd do it. These are the ones I use every day, open source, for Claude Code and GitHub Copilot.</p>
+    <p class="lede">Every video on this page was made by one of them. <a href="#pr-demo">pr-demo</a> turned a storyboard into the slides and clips, and Kokoro read the script on my machine.</p>
+  </div>
+  <nav class="index" aria-label="Plugins">
+    <div class="plugin-col workflow">
+      <a class="plugin-name" href="#ai-workflow">ai-workflow</a>
+      <p>Building software</p>
+      <ul>
+        <li><a href="#pr-demo">pr-demo</a></li>
+        <li><a href="#markdown-authoring">markdown-authoring</a></li>
+        <li><a href="#html-authoring">html-authoring</a></li>
+      </ul>
+    </div>
+    <div class="plugin-col home">
+      <a class="plugin-name" href="#ai-home">ai-home</a>
+      <p>Life outside code</p>
+      <ul>
+        <li><a href="#grocery-prices">grocery-prices</a></li>
+        <li><a href="#printable-cad">printable-cad</a></li>
+      </ul>
+    </div>
+  </nav>
+</section>
+
+<!-- ai-workflow -->
+<section class="plugin workflow" id="ai-workflow" aria-labelledby="ai-workflow-h">
+  <div class="plugin-head">
+    <h2 id="ai-workflow-h">ai-workflow</h2>
+    <p>Skills that work together while an agent builds software: proving a change works, and writing docs people want to read.</p>
+    <div class="install"><pre><code>/plugin marketplace add nahueltaibo/ai
+/plugin install ai-workflow@taibo-ai</code></pre><button class="copy" type="button">Copy</button></div>
+  </div>
+
+  <article class="skill" id="pr-demo">
+    <div class="watch">
+      <video controls preload="none" poster="media/pr-demo.jpg"><source src="media/pr-demo.mp4" type="video/mp4"><track kind="captions" src="media/pr-demo.vtt" srclang="en" label="English"></video>
+    </div>
+    <div class="about">
+      <h3>pr-demo</h3>
+      <p>Records a short narrated video while the agent tests a pull request, and puts it at the top of the PR. Reviewers see the change without checking out the branch.</p>
+      <dl>
+        <dt>When it runs</dt><dd>On any PR that changes something you can see or hear. You don't have to ask.</dd>
+        <dt>What it uses</dt><dd>Screen recording on Windows, Linux, Android or a browser, Kokoro for the voice and ffmpeg for the cut. It installs its own tools the first time.</dd>
+      </dl>
+      <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/pr-demo">Read the skill</a>
+    </div>
+    <div class="ba">
+      <figure class="before"><figcaption>Without the skill</figcaption>
+        <div class="pr"><b>Testing</b><span>☑ Tested locally</span><span>☑ Window resizes correctly</span></div></figure>
+      <figure class="after"><figcaption>With pr-demo</figcaption>
+        <div class="pr"><b>Demo</b><span>A 70-second video that plays inline in the PR, with captions and a collapsed transcript. Anything QA found broken is said out loud.</span></div></figure>
+    </div>
+  </article>
+
+  <article class="skill" id="markdown-authoring">
+    <div class="watch">
+      <video controls preload="none" poster="media/markdown-authoring.jpg"><source src="media/markdown-authoring.mp4" type="video/mp4"><track kind="captions" src="media/markdown-authoring.vtt" srclang="en" label="English"></video>
+    </div>
+    <div class="about">
+      <h3>markdown-authoring</h3>
+      <p>Makes the Markdown an agent writes short, friendly and easy to scan, so it stops reading like an AI wrote it.</p>
+      <dl>
+        <dt>When it runs</dt><dd>Whenever the agent creates or edits a <code>.md</code> file.</dd>
+        <dt>What it changes</dt><dd>Teammate tone, sections that earn their place, flows drawn as Mermaid diagrams, no summaries that repeat the page.</dd>
+      </dl>
+      <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/markdown-authoring">Read the skill</a>
+    </div>
+    <div class="ba">
+      <figure class="before"><figcaption>Without the skill</figcaption>
+<pre>## Overview
+This document provides a comprehensive
+overview of the caching layer. It is
+important to note that caching plays a
+crucial role in performance.
+
+## Key Features
+- **Robust:** leverages a robust design
+
+## Summary
+In summary, the caching layer…</pre></figure>
+      <figure class="after"><figcaption>With markdown-authoring</figcaption>
+<pre>## Caching
+Reads go through Redis first, so hot
+pages skip the database.
+
+```mermaid
+flowchart TD
+  A[Request] --> B{In cache?}
+  B -->|yes| C[Return it]
+  B -->|no| D[Query the DB] --> C
+```
+
+- Entries expire after 10 minutes.</pre></figure>
+    </div>
+  </article>
+
+  <article class="skill" id="html-authoring">
+    <div class="watch">
+      <video controls preload="none" poster="media/html-authoring.jpg"><source src="media/html-authoring.mp4" type="video/mp4"><track kind="captions" src="media/html-authoring.vtt" srclang="en" label="English"></video>
+    </div>
+    <div class="about">
+      <h3>html-authoring</h3>
+      <p>The same writing rules for specs and reports saved as HTML, plus the one thing HTML needs: every diagram opens in a lightbox you can zoom.</p>
+      <dl>
+        <dt>When it runs</dt><dd>When the agent writes a standalone <code>.html</code> doc, often under <code>.docs/</code>.</dd>
+        <dt>What it adds</dt><dd>Theme tokens with dark mode, scripts pinned to an exact version, and a check that the biggest diagram fits before it's done.</dd>
+      </dl>
+      <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/html-authoring">Read the skill</a>
+    </div>
+    <div class="ba">
+      <figure class="before"><figcaption>Without the skill</figcaption><img src="media/html-authoring-before.png" alt="A spec page where a wide diagram is squeezed into the text column and its labels are too small to read." loading="lazy" width="900" height="900"></figure>
+      <figure class="after"><figcaption>With html-authoring</figcaption><img src="media/html-authoring-after.png" alt="The same diagram opened in a full-screen lightbox, zoomed in so every label is readable." loading="lazy" width="900" height="900"></figure>
+    </div>
+  </article>
+</section>
+
+<!-- ai-home -->
+<section class="plugin home" id="ai-home" aria-labelledby="ai-home-h">
+  <div class="plugin-head">
+    <h2 id="ai-home-h">ai-home</h2>
+    <p>Skills for life outside code: where to buy groceries this week, and parts for the 3D printer.</p>
+    <div class="install"><pre><code>/plugin marketplace add nahueltaibo/ai
+/plugin install ai-home@taibo-ai</code></pre><button class="copy" type="button">Copy</button></div>
+  </div>
+
+  <article class="skill" id="grocery-prices">
+    <div class="watch">
+      <video controls preload="none" poster="media/grocery-prices.jpg"><source src="media/grocery-prices.mp4" type="video/mp4"><track kind="captions" src="media/grocery-prices.vtt" srclang="en" label="English"></video>
+    </div>
+    <div class="about">
+      <h3>grocery-prices</h3>
+      <p>Keeps a price history from your receipts and store sites, then tells you the cheapest store, or split of stores, for this week's list.</p>
+      <dl>
+        <dt>How you use it</dt><dd>Send a receipt photo, or ask "where should I shop on Wednesday?"</dd>
+        <dt>Why it's repeatable</dt><dd>The agent reads receipts and matches products. A small Python script does the math, counting promos and the cost of each extra trip.</dd>
+      </dl>
+      <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/grocery-prices">Read the skill</a>
+    </div>
+    <div class="ba">
+      <figure class="before"><figcaption>Without the skill</figcaption><blockquote>Budget stores are usually cheaper, so Budget Bin is probably your best bet. Prices may vary by location.</blockquote></figure>
+      <figure class="after"><figcaption>With grocery-prices</figcaption><blockquote><b>Go to Greenway on Wednesday:</b> $52.28 with the card promo. Splitting with Budget Bin saves 27 cents and adds a trip, and its coffee price is 3 weeks old.</blockquote></figure>
+    </div>
+  </article>
+
+  <article class="skill" id="printable-cad">
+    <div class="watch">
+      <video controls preload="none" poster="media/printable-cad.jpg"><source src="media/printable-cad.mp4" type="video/mp4"><track kind="captions" src="media/printable-cad.vtt" srclang="en" label="English"></video>
+    </div>
+    <div class="about">
+      <h3>printable-cad</h3>
+      <p>Design rules for 3D-printed parts written as build123d code, so they print without supports and actually fit.</p>
+      <dl>
+        <dt>How you use it</dt><dd>Ask for a part: "a wall bracket for a 10 × 3 mm magnet and an M4 screw".</dd>
+        <dt>What it changes</dt><dd>Print orientation comes first, clearances come from real prints, and anything tight gets a test coupon.</dd>
+      </dl>
+      <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/printable-cad">Read the skill</a>
+    </div>
+    <div class="ba">
+      <figure class="before"><figcaption>Without the skill</figcaption>
+        <svg class="profile" viewBox="0 0 800 600" role="img" aria-label="Bracket printed upright, with a block of supports under its arm.">
+          <defs><pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#f6e3df"/><line x1="0" y1="0" x2="0" y2="16" stroke="#b2463a" stroke-width="5"/></pattern></defs>
+          <line class="bed" x1="60" y1="560" x2="740" y2="560"/>
+          <rect class="part" x="200" y="120" width="60" height="440"/><rect class="part" x="260" y="120" width="320" height="50"/><rect class="part" x="530" y="60" width="50" height="60"/>
+          <rect class="support" x="264" y="174" width="312" height="382"/>
+          <text x="330" y="380" class="bad">supports</text>
+        </svg>
+        <p>Printed upright, the arm hangs in the air.</p></figure>
+      <figure class="after"><figcaption>With printable-cad</figcaption>
+        <svg class="profile" viewBox="0 0 800 600" role="img" aria-label="The same bracket printed on its back, with a 45 degree hook underside and no supports.">
+          <line class="bed" x1="60" y1="560" x2="740" y2="560"/>
+          <rect class="part" x="160" y="500" width="440" height="60"/><rect class="part" x="160" y="180" width="50" height="320"/><polygon class="part" points="210,180 260,180 260,230 210,280"/>
+          <text x="300" y="380" class="good">no supports</text>
+        </svg>
+        <p>On its back, the arm is a wall and the hook has a 45° underside.</p></figure>
+    </div>
+  </article>
+</section>
+
+<section class="also">
+  <h2>Using GitHub Copilot?</h2>
+  <p>The same plugins install in Copilot CLI with <code>copilot plugin marketplace add nahueltaibo/ai</code>. For Copilot in VS Code or any other agent, install a single skill with <code>gh skill install nahueltaibo/ai &lt;skill&gt; --scope user</code>.</p>
+  <p>The scripts and slides behind every video are in <a href="https://github.com/nahueltaibo/ai/tree/main/demos">demos/</a>, so you can rebuild them with one command.</p>
+</section>
+</main>
+
+<footer class="bottom">
+  <p>© 2026 Nahuel Taibo. Code and skills are MIT licensed.</p>
+</footer>
+
+<script>
+  for (const b of document.querySelectorAll('.copy')) {
+    b.addEventListener('click', async () => {
+      const text = b.parentElement.querySelector('code').textContent;
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+      catch { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 2000);
+    });
+  }
+  // One video at a time.
+  const videos = document.querySelectorAll('video');
+  for (const v of videos) v.addEventListener('play', () => { for (const o of videos) if (o !== v) o.pause(); });
+</script>
+</body>
+</html>

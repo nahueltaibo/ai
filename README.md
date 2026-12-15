@@ -1,6 +1,6 @@
 # ai
 
-Shared agent plugins, published as the `taibo-ai` marketplace.
+Shared agent plugins, published as the `taibo-ai` marketplace. See each skill in action, with a short narrated video, at **[nahueltaibo.github.io/ai](https://nahueltaibo.github.io/ai/)**.
 
 ## ai-workflow
 

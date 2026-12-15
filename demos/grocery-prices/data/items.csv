@@ -1,0 +1,7 @@
+item_id,name,match,ean,category,qty,unit,default_qty,notes
+milk-2l,Milk 2% 2 l,any_brand,,dairy,2,l,2,any 2 l bag or jug
+eggs-12,Large eggs x12,any_brand,,dairy,12,each,1,
+oats-1kg,Rolled oats 1 kg,any_brand,,pantry,1,kg,1,
+coffee,Lavazza Qualità Rossa 1 kg,exact,8000070035829,pantry,1,kg,1,beans only
+bananas,Bananas,any_brand,,produce,1,kg,1.5,
+pasta,Barilla spaghetti 900 g,exact,076808280739,pantry,0.9,kg,2,

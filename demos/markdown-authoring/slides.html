@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../slides.css">
+<style>
+  .panel pre { font-size: 25px; line-height: 1.45; }
+  .rendered { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center; }
+  .rendered .doc { font-size: 40px; line-height: 1.4; }
+  .rendered .doc h3 { font-family: var(--display); font-size: 64px; margin: 0 0 20px; }
+  .rendered .doc ul { margin: 24px 0 0; padding-left: 1.1em; }
+  .rendered .mermaid { background: var(--sheet); border: 2px solid var(--line); border-radius: 18px; padding: 30px; display: flex; justify-content: center; }
+  .rendered .mermaid svg { width: 100%; height: auto; max-height: 700px; }
+</style></head><body>
+
+<section class="slide title" id="s1">
+  <p class="plugin">ai-workflow</p>
+  <h1>markdown-authoring</h1>
+  <p class="lede">Makes the docs your agent writes short, friendly, and easy to read, instead of sounding like an AI wrote them.</p>
+</section>
+
+<section class="slide" id="s2">
+  <h2>Agent-written docs have a look</h2>
+  <ul class="points">
+    <li>An overview that says nothing, then "It's important to note that…"</li>
+    <li>"Key features" lists full of robust, seamless, comprehensive.</li>
+    <li>A flow described as a paragraph of "first, then, otherwise".</li>
+    <li>A summary that repeats everything above it.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s3">
+  <h2>The rules it gives the agent</h2>
+  <ul class="points">
+    <li>Write like you're explaining it to a teammate over coffee.</li>
+    <li>Every section earns its place. No summaries, no "key takeaways".</li>
+    <li>Flows and relationships become a Mermaid diagram, not paragraphs.</li>
+    <li>Bullets of one or two lines, no hard wraps, read in one pass.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s4">
+  <h2>You don't call it, it just applies</h2>
+  <div class="chat">
+    <div class="you">Document how the caching layer works in docs/caching.md</div>
+    <div class="agent">Writing a Markdown file, so the markdown-authoring rules apply:
+      <ol><li>Lead with what the cache does, in one sentence</li><li>Turn the request flow into a diagram</li><li>Keep only the facts a reader needs</li></ol></div>
+  </div>
+</section>
+
+<section class="slide" id="s5">
+  <div class="compare tall">
+    <div class="side before"><span class="tag">Without the skill</span>
+      <div class="panel"><pre>## Overview
+
+This document provides a comprehensive
+overview of the caching layer. It is
+important to note that caching plays a
+crucial role in performance.
+
+## Key Features
+- **Robust:** leverages a robust design
+- **Scalable:** seamlessly scales
+
+## How It Works
+First, the request arrives at the API.
+Then, the API checks the cache. If the
+value is found, it is returned. Otherwise
+the API queries the database, stores the
+result, and returns it.
+
+## Summary
+In summary, the caching layer…</pre></div></div>
+    <div class="side after"><span class="tag">With markdown-authoring</span>
+      <div class="panel"><pre>## Caching
+
+Reads go through Redis first, so hot pages
+skip the database.
+
+```mermaid
+flowchart TD
+  A[Request] --> B{In cache?}
+  B -->|yes| C[Return it]
+  B -->|no| D[Query the DB]
+  D --> E[Store in cache] --> C
+```
+
+- Entries expire after 10 minutes.
+- Writes delete the entry instead of
+  updating it, so readers never see a
+  half-written value.</pre></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s6">
+  <div class="rendered">
+    <div class="doc"><h3>Caching</h3>Reads go through Redis first, so hot pages skip the database.
+      <ul><li>Entries expire after 10 minutes.</li><li>Writes delete the entry instead of updating it, so readers never see a half-written value.</li></ul></div>
+    <pre class="mermaid">flowchart TD
+  A[Request] --> B{In cache?}
+  B -->|yes| C[Return it]
+  B -->|no| D[Query the DB]
+  D --> E[Store in cache] --> C</pre>
+  </div>
+  <p class="note">The same file, rendered the way GitHub shows it.</p>
+</section>
+
+<section class="slide install" id="s7">
+  <h2>Install</h2>
+<pre>/plugin marketplace add nahueltaibo/ai
+/plugin install ai-workflow@taibo-ai</pre>
+  <p class="lede">For HTML docs, its sibling skill <code>html-authoring</code> applies the same rules.</p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables: { fontFamily: 'Atkinson', fontSize: '22px', primaryColor: '#f8faf6', primaryBorderColor: '#2f5bd3', lineColor: '#56625c', primaryTextColor: '#17201c' } });
+  window.slidesReady = document.fonts.ready.then(() => mermaid.run({ querySelector: '.mermaid' }));
+</script>
+</body></html>

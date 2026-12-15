@@ -1,0 +1,12 @@
+{
+  "voice": "af_heart",
+  "scenes": [
+    {"image": "slides/s1.png", "say": "Markdown authoring. A skill from the ai-workflow plugin that makes the docs your agent writes short, friendly, and easy to read."},
+    {"image": "slides/s2.png", "say": "You've seen agent-written docs. An overview that says nothing, key features full of words like robust and seamless, a flow explained as a long paragraph, and a summary that repeats it all."},
+    {"image": "slides/s3.png", "say": "This skill gives the agent a few rules. Write like you're explaining it to a teammate. Every section has to earn its place. Flows become diagrams. And keep it short enough to read in one pass."},
+    {"image": "slides/s4.png", "say": "You don't call it by name. Ask the agent to document something in a Markdown file, and the rules apply."},
+    {"image": "slides/s5.png", "say": "Here's the same caching doc, before and after. On the left, twenty lines that say very little. On the right, one sentence on what the cache does, the flow as a diagram, and two facts a reader actually needs."},
+    {"image": "slides/s6.png", "say": "And this is how the new version renders on GitHub. You get the whole idea in a few seconds."},
+    {"image": "slides/s7.png", "say": "It's part of the ai-workflow plugin. For HTML documents, its sibling skill, html authoring, applies the same rules."}
+  ]
+}

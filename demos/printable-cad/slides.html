@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" class="home"><head><meta charset="utf-8"><link rel="stylesheet" href="../slides.css">
+<style>
+  .profile { width: 100%; height: 100%; }
+  .profile .part { fill: #17201c; }
+  .profile .bed { stroke: #56625c; stroke-width: 8; }
+  .profile .support { fill: url(#hatch); stroke: #b2463a; stroke-width: 3; }
+  .profile text { font: 600 30px Atkinson, sans-serif; fill: #56625c; }
+  .profile .bad { fill: #b2463a; } .profile .good { fill: #2f7d4f; }
+  table { border-collapse: collapse; font-size: 34px; width: 100%; }
+  td, th { text-align: left; padding: 16px 20px; border-bottom: 2px solid var(--line); }
+  th { font-family: var(--display); font-size: 36px; }
+  td:nth-child(2) { font-weight: 700; white-space: nowrap; }
+  .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 60px; align-items: center; }
+  .two .mermaid svg { width: 100%; height: auto; }
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#f6e3df"/><line x1="0" y1="0" x2="0" y2="16" stroke="#b2463a" stroke-width="5"/></pattern></defs></svg>
+
+<section class="slide title" id="s1">
+  <p class="plugin">ai-home</p>
+  <h1>printable-cad</h1>
+  <p class="lede">Design rules for 3D-printed parts your agent writes as build123d code, so they print without supports and actually fit.</p>
+</section>
+
+<section class="slide" id="s2">
+  <h2>An agent models the part first, and thinks about printing later</h2>
+  <ul class="points">
+    <li>Overhangs that need support everywhere, once you pick how to print it.</li>
+    <li>Holes and pockets drawn at the exact size, so nothing fits.</li>
+    <li>Joints that fit in the final pose, but jam halfway in.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s3">
+  <h2>What the skill makes it do</h2>
+  <ul class="points">
+    <li>Pick the print orientation first, then shape every overhang around it.</li>
+    <li>Split a part rather than add supports.</li>
+    <li>Use clearances that came from real prints, and print a test coupon for anything tight.</li>
+    <li>Check the whole insertion path, not just where the part ends up.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s4">
+  <h2>Ask for a part</h2>
+  <div class="chat">
+    <div class="you">Design a wall bracket that holds a 10 × 3 mm magnet and takes an M4 screw.</div>
+    <div class="agent">Orientation first: it prints lying on its back, so the arm is a wall, not an overhang.
+      <ol><li>Magnet pocket 10.3 × 3.2 mm, press fit</li><li>Screw hole 4.4 mm with a countersink</li><li>Hook underside at 45°, no supports</li></ol></div>
+  </div>
+</section>
+
+<section class="slide" id="s5">
+  <div class="compare tall">
+    <div class="side before"><span class="tag">Without the skill</span>
+      <div class="panel img"><svg class="profile" viewBox="0 0 800 620">
+        <line class="bed" x1="60" y1="560" x2="740" y2="560"/>
+        <rect class="part" x="200" y="120" width="60" height="440"/>
+        <rect class="part" x="260" y="120" width="320" height="50"/>
+        <rect class="part" x="530" y="60" width="50" height="60"/>
+        <rect class="support" x="264" y="174" width="312" height="382"/>
+        <text x="300" y="380" class="bad">supports</text>
+        <text x="60" y="600">printed upright, the arm hangs in the air</text>
+      </svg></div></div>
+    <div class="side after"><span class="tag">With printable-cad</span>
+      <div class="panel img"><svg class="profile" viewBox="0 0 800 620">
+        <line class="bed" x1="60" y1="560" x2="740" y2="560"/>
+        <rect class="part" x="160" y="500" width="440" height="60"/>
+        <rect class="part" x="160" y="180" width="50" height="320"/>
+        <polygon class="part" points="210,180 260,180 260,230 210,280"/>
+        <text x="300" y="380" class="good">no supports</text>
+        <text x="60" y="600">on its back, with a 45° hook underside</text>
+      </svg></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s6">
+  <div class="two">
+    <table>
+      <tr><th>Fit</th><th>Clearance</th></tr>
+      <tr><td>Sliding, printed on printed</td><td>0.25 mm a side</td></tr>
+      <tr><td>Bought part in a bore</td><td>1 mm a side</td></tr>
+      <tr><td>Press-fit 10 × 3 mm magnet</td><td>10.3 × 3.2 mm</td></tr>
+      <tr><td>M4 screw hole</td><td>4.2–4.5 mm</td></tr>
+    </table>
+    <pre class="mermaid">flowchart TD
+    A[Joint modelled alone<br/>in 2-3 clearances] --> B[Mark each with<br/>1, 2, 3 notches]
+    B --> C[Print the coupon,<br/>test by hand]
+    C --> D[Write the winning value<br/>back as a parameter]</pre>
+  </div>
+  <p class="note">Starting values from the skill's references. A test print beats any number.</p>
+</section>
+
+<section class="slide install" id="s7">
+  <h2>Install</h2>
+<pre>/plugin marketplace add nahueltaibo/ai
+/plugin install ai-home@taibo-ai</pre>
+  <p class="lede">Works on its own, and better with the b123d-modeling and dfam-check skills.</p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables: { fontFamily: 'Atkinson', fontSize: '30px', primaryColor: '#f8faf6', primaryBorderColor: '#a8691b', lineColor: '#56625c', primaryTextColor: '#17201c' } });
+  window.slidesReady = document.fonts.ready.then(() => mermaid.run({ querySelector: '.mermaid' }));
+</script>
+</body></html>

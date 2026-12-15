@@ -1,0 +1,12 @@
+{
+  "voice": "af_heart",
+  "scenes": [
+    {"image": "slides/s1.png", "say": "Grocery prices. A skill from the ai-home plugin that tells you where to do this week's shopping."},
+    {"image": "slides/s2.png", "say": "Ask a plain agent which store is cheapest and it guesses. It doesn't know what you paid last week, prices change every few days, and it forgets that a second store costs you a trip."},
+    {"image": "slides/s3.png", "say": "This skill keeps a small price history in plain CSV files. Send it a receipt photo, or ask it to check the store websites, and every line gets logged. A small Python script does the math, so the same data always gives the same answer."},
+    {"image": "slides/s4.png", "say": "Then you just ask. Where should I shop on Wednesday? I have the Greenway card."},
+    {"image": "slides/s5.png", "say": "Here's the real output on sample data. Budget Bin is cheapest, but it has no coffee. Splitting across two stores saves only twenty seven cents once the extra trip is counted, and the coffee price is three weeks old, so it gets flagged."},
+    {"image": "slides/s6.png", "say": "So instead of a guess, you get a clear answer and a list per store, with promos and trips already counted."},
+    {"image": "slides/s7.png", "say": "Install the ai-home plugin from the taibo-ai marketplace. It creates its own data folder the first time you use it, so there's nothing to set up."}
+  ]
+}

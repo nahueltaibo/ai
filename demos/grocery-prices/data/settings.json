@@ -1,0 +1,7 @@
+{
+  "country": "Canada",
+  "city": "Toronto",
+  "currency": "CAD",
+  "stale_days": 14,
+  "default_trip_cost": 4
+}
