@@ -18,10 +18,12 @@
     {
       "name": "ai-home",
       "source": "./",
-      "description": "Skills for life outside code: grocery-prices, printable-cad.",
+      "description": "Skills for life outside code: grocery-prices, printable-cad, plan-trip, trip-routine.",
       "skills": [
         "./skills/grocery-prices",
-        "./skills/printable-cad"
+        "./skills/printable-cad",
+        "./skills/plan-trip",
+        "./skills/trip-routine"
       ]
     }
   ]
