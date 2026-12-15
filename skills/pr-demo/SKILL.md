@@ -11,7 +11,7 @@ Every PR that changes something visible gets a short narrated video (30 to 90 s)
 
 `make_demo.py`, `setup.sh` and `publish.sh` sit next to this SKILL.md. Set `DEMO` to the folder this SKILL.md was loaded from:
 
-- Claude Code plugin: `DEMO="${CLAUDE_PLUGIN_ROOT}/skills/pr-demo"`
+- Claude Code plugin: `DEMO="${CLAUDE_PLUGIN_ROOT}"`
 - Copilot (CLI plugin, `gh skill install`, or `~/.copilot/skills`): the skill's own folder, e.g. `DEMO=~/.copilot/skills/pr-demo`
 - If you can't find the folder (or the scripts aren't in it): `git clone --depth 1 https://github.com/nahueltaibo/ai ~/.cache/taibo-ai 2>/dev/null || git -C ~/.cache/taibo-ai pull -q; DEMO=~/.cache/taibo-ai/skills/pr-demo`
 

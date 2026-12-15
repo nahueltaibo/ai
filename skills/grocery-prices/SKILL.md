@@ -11,7 +11,7 @@ Claude does the fuzzy work: reading receipts, finding prices on store sites, dec
 
 ## Where things live
 
-- **Skill folder:** `plan.py` and `templates/` sit next to this SKILL.md. Set `SKILL` to the folder this SKILL.md was loaded from (Claude Code plugin: `${CLAUDE_PLUGIN_ROOT}/skills/grocery-prices`).
+- **Skill folder:** `plan.py` and `templates/` sit next to this SKILL.md. Set `SKILL` to the folder this SKILL.md was loaded from (Claude Code plugin: `${CLAUDE_PLUGIN_ROOT}`).
 - **Data folder:** read it with `git config --global grocery-prices.data`. If that's empty, use `~/grocery-prices` and save it with `git config --global grocery-prices.data ~/grocery-prices`. If the user asks for another folder, save that instead. Keep data out of the skill folder so a skill update never touches it.
 
 On first use, if the data folder doesn't exist, copy `templates/` there yourself and run setup. `plan.py` needs Python 3.9+ and nothing else. If Python is missing, tell the user and offer to install it; never ask them to set anything up by hand.

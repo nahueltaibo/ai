@@ -7,6 +7,17 @@ description: Use when creating or updating standalone HTML documents (specs, req
 
 Writing rules come from the `markdown-authoring` skill: tone, structure, length, diagrams over paragraphs. This skill adds what only HTML can do.
 
+## Needs markdown-authoring
+
+This skill only covers the HTML layer. The writing rules live in `markdown-authoring`, so without it the page looks right but reads like any other generated doc. If `markdown-authoring` isn't among your skills, tell the user once, before you write, that it's needed and why, and give them the install:
+
+- Claude Code: `/plugin marketplace add nahueltaibo/ai`, then `/plugin install markdown-authoring@taibo-ai`
+- Copilot CLI: `copilot plugin marketplace add nahueltaibo/ai`, then `copilot plugin install markdown-authoring@taibo-ai`
+- Other agents: `gh skill install nahueltaibo/ai markdown-authoring --scope user`
+- What it does, with a short video: https://nahueltaibo.github.io/ai/#markdown-authoring
+
+Then go on: keep the page short, lead with the answer and prefer a diagram to a long paragraph.
+
 ## Page Basics
 
 - Colors as tokens on `:root`, redefined for dark mode under `@media (prefers-color-scheme: dark)` with `:root:not([data-theme="light"])`, and again under `:root[data-theme="dark"]`.

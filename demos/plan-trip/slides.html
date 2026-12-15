@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" class="home"><head><meta charset="utf-8"><link rel="stylesheet" href="../slides.css">
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .two pre { font-size: 26px; }
+  .mermaid svg { width: 100%; height: auto; max-height: 820px; }
+</style></head><body>
+
+<section class="slide title" id="s1">
+  <p class="plugin">At home</p>
+  <h1>plan-trip</h1>
+  <p class="lede">Plans and prices a whole trip, dates, flights and resort, for your actual family, then checks the best options by hand.</p>
+</section>
+
+<section class="slide" id="s2">
+  <h2>Planning a family trip is a spreadsheet job</h2>
+  <ul class="points">
+    <li>Every date pair changes both the flight and the resort price.</li>
+    <li>List prices assume two adults. Kids change the real total.</li>
+    <li>A plain agent searches once, quotes the first price, and can't watch it change.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s3">
+  <div class="two">
+    <div class="chat">
+      <div class="you">Plan a trip to the Caribbean for 10 days, all inclusive, for the 4 of us. Kids are 5 and 10.</div>
+      <div class="agent">Saved it as a job: 9 to 11 nights, 4-star resorts rated 4.2 or more, at most one stop, from the Toronto airports.</div>
+    </div>
+<pre>{
+  "from": "toronto",
+  "to": ["caribbean-top"],
+  "nights": "9-11",
+  "adults": 2, "children": [5, 10],
+  "all_inclusive": true,
+  "min_stars": 4, "min_rating": 4.2,
+  "max_stops": 1
+}</pre>
+  </div>
+</section>
+
+<section class="slide" id="s4">
+  <div class="two">
+    <ul class="points">
+      <li>Scripts sweep Google Flights and Hotels: every date pair, every destination.</li>
+      <li>It ranks combinations by the total for the whole party.</li>
+      <li>Then it opens the top options page by page and prices them on other sites, like package sellers.</li>
+      <li>If a page disagrees with the script, the page wins.</li>
+    </ul>
+    <pre class="mermaid">flowchart TD
+    B[Trip idea + job file] --> C[Scripts: dates,<br/>flights, hotels, rank]
+    C --> D[Check top options<br/>page by page]
+    D --> E{Findings agree?}
+    E -- no --> F[Fix filters, re-run] --> C
+    E -- yes --> G[Report with links]</pre>
+  </div>
+</section>
+
+<section class="slide" id="s5">
+  <h2>It keeps watching after you ask</h2>
+  <ul class="points">
+    <li>Jobs can run every day, so each trip builds a price history.</li>
+    <li>It tells you when prices moved 5% or more, and which trips are at their lowest yet.</li>
+    <li>Booked a stay with free cancellation? It re-prices it and says when rebooking saves money.</li>
+    <li>Cruises too: sailings priced for your party, plus flights to the port.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s6">
+  <h2>One search, or a plan you can trust</h2>
+  <div class="compare">
+    <div class="side before"><span class="tag">Without the skill</span>
+      <div class="panel">"Here are some popular all-inclusive resorts in Punta Cana. Prices start around…" One date, two adults, no check.</div></div>
+    <div class="side after"><span class="tag">With plan-trip</span>
+      <div class="panel">A report ranking every destination and date pair by the family's total, each top option checked on its own page, with links to book.</div></div>
+  </div>
+</section>
+
+<section class="slide install" id="s7">
+  <h2>Install</h2>
+<pre>/plugin marketplace add nahueltaibo/ai
+/plugin install plan-trip@taibo-ai</pre>
+  <p class="lede">It works from a trip-builder checkout, and clones and sets one up the first time.</p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables: { fontFamily: 'Atkinson', fontSize: '26px', primaryColor: '#f8faf6', primaryBorderColor: '#a8691b', lineColor: '#56625c', primaryTextColor: '#17201c' } });
+  window.slidesReady = document.fonts.ready.then(() => mermaid.run({ querySelector: '.mermaid' }));
+</script>
+</body></html>

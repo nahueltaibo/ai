@@ -6,68 +6,62 @@
 <title>Nahuel Taibo · AI skills</title>
 <meta name="description" content="Open-source skills for Claude Code and GitHub Copilot, each with a short narrated video of what it does.">
 <meta property="og:title" content="Skills I give my AI agents">
-<meta property="og:description" content="Open-source plugins for Claude Code and GitHub Copilot, each skill with a narrated demo video.">
+<meta property="og:description" content="Seven open-source skills for Claude Code and GitHub Copilot. Pick one and watch it work.">
 <meta property="og:image" content="media/pr-demo.jpg">
-<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="base.css">
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-<header class="top">
+<header class="top wrap">
   <a class="me" href="https://github.com/nahueltaibo">Nahuel Taibo</a>
-  <a href="https://github.com/nahueltaibo/ai">Source on GitHub</a>
+  <nav aria-label="Page"><a href="#reel">Skills</a><a href="#install">Install</a><a href="https://github.com/nahueltaibo/ai">GitHub</a></nav>
 </header>
 
 <main>
-<section class="hero">
-  <h1>Skills I give my AI agents</h1>
-  <div class="hero-body">
-    <p class="lede">A skill is a short set of instructions, sometimes with a script, that teaches a coding agent to do one job the way I'd do it. These are the ones I use every day, open source, for Claude Code and GitHub Copilot.</p>
-    <p class="lede">Every video on this page was made by one of them. <a href="#pr-demo">pr-demo</a> turned a storyboard into the slides and clips, and Kokoro read the script on my machine.</p>
+<section class="hero wrap">
+  <div class="intro">
+    <h1>Skills I give my AI agents</h1>
+    <p>Seven open-source skills for Claude Code and GitHub Copilot. Pick one and watch it work. Every video here was recorded and narrated by the <a href="#pr-demo">pr-demo</a> skill.</p>
+    <a class="cta" href="#install">Install a skill</a>
   </div>
-  <nav class="index" aria-label="Plugins">
-    <div class="plugin-col workflow">
-      <a class="plugin-name" href="#ai-workflow">ai-workflow</a>
-      <p>Building software</p>
-      <ul>
-        <li><a href="#pr-demo">pr-demo</a></li>
-        <li><a href="#markdown-authoring">markdown-authoring</a></li>
-        <li><a href="#html-authoring">html-authoring</a></li>
-      </ul>
-    </div>
-    <div class="plugin-col home">
-      <a class="plugin-name" href="#ai-home">ai-home</a>
-      <p>Life outside code</p>
-      <ul>
-        <li><a href="#grocery-prices">grocery-prices</a></li>
-        <li><a href="#printable-cad">printable-cad</a></li>
-      </ul>
-    </div>
-  </nav>
+  <div class="stage">
+    <video id="player" data-skill="pr-demo" controls preload="metadata" poster="media/pr-demo.jpg">
+      <source src="media/pr-demo.mp4" type="video/mp4">
+      <track kind="captions" src="media/pr-demo.vtt" srclang="en" label="English">
+    </video>
+    <p class="now"><span>Now playing: <b id="now-name">pr-demo</b></span><span id="now-plugin" class="tag workflow">Building software</span></p>
+  </div>
 </section>
 
-<!-- ai-workflow -->
-<section class="plugin workflow" id="ai-workflow" aria-labelledby="ai-workflow-h">
-  <div class="plugin-head">
-    <h2 id="ai-workflow-h">ai-workflow</h2>
-    <p>Skills that work together while an agent builds software: proving a change works, and writing docs people want to read.</p>
-    <div class="install"><pre><code>/plugin marketplace add nahueltaibo/ai
-/plugin install ai-workflow@taibo-ai</code></pre><button class="copy" type="button">Copy</button></div>
-  </div>
+<section id="reel" class="wrap" aria-label="Choose a skill">
+  <ul class="reel">
+    <li><a href="#pr-demo" data-skill="pr-demo" class="workflow"><img src="media/pr-demo.jpg" alt="" width="1280" height="720"><b>pr-demo</b><span>Building software</span></a></li>
+    <li><a href="#markdown-authoring" data-skill="markdown-authoring" class="workflow"><img src="media/markdown-authoring.jpg" alt="" width="1280" height="720" loading="lazy"><b>markdown-authoring</b><span>Building software</span></a></li>
+    <li><a href="#html-authoring" data-skill="html-authoring" class="workflow"><img src="media/html-authoring.jpg" alt="" width="1280" height="720" loading="lazy"><b>html-authoring</b><span>Building software</span></a></li>
+    <li><a href="#grocery-prices" data-skill="grocery-prices" class="home"><img src="media/grocery-prices.jpg" alt="" width="1280" height="720" loading="lazy"><b>grocery-prices</b><span>At home</span></a></li>
+    <li><a href="#printable-cad" data-skill="printable-cad" class="home"><img src="media/printable-cad.jpg" alt="" width="1280" height="720" loading="lazy"><b>printable-cad</b><span>At home</span></a></li>
+    <li><a href="#plan-trip" data-skill="plan-trip" class="home"><img src="media/plan-trip.jpg" alt="" width="1280" height="720" loading="lazy"><b>plan-trip</b><span>At home</span></a></li>
+    <li><a href="#trip-routine" data-skill="trip-routine" class="home"><img src="media/trip-routine.jpg" alt="" width="1280" height="720" loading="lazy"><b>trip-routine</b><span>At home</span></a></li>
+  </ul>
+</section>
 
-  <article class="skill" id="pr-demo">
-    <div class="watch">
-      <video controls preload="none" poster="media/pr-demo.jpg"><source src="media/pr-demo.mp4" type="video/mp4"><track kind="captions" src="media/pr-demo.vtt" srclang="en" label="English"></video>
-    </div>
-    <div class="about">
-      <h3>pr-demo</h3>
-      <p>Records a short narrated video while the agent tests a pull request, and puts it at the top of the PR. Reviewers see the change without checking out the branch.</p>
-      <dl>
-        <dt>When it runs</dt><dd>On any PR that changes something you can see or hear. You don't have to ask.</dd>
-        <dt>What it uses</dt><dd>Screen recording on Windows, Linux, Android or a browser, Kokoro for the voice and ffmpeg for the cut. It installs its own tools the first time.</dd>
-      </dl>
-      <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/pr-demo">Read the skill</a>
+<div class="sheet">
+<div class="wrap details">
+
+  <article class="skill workflow" id="pr-demo" data-plugin="Building software">
+    <div class="head">
+      <div class="what">
+        <p class="plugin">Building software</p>
+        <h2>pr-demo</h2>
+        <p>Records a short narrated video while the agent tests a pull request, and puts it at the top of the PR. Reviewers see the change without checking out the branch.</p>
+        <dl>
+          <dt>When it runs</dt><dd>On any PR that changes something you can see or hear. You don't have to ask.</dd>
+          <dt>What it uses</dt><dd>Screen recording on Windows, Linux, Android or a browser, Kokoro for the voice and ffmpeg for the cut. It installs its own tools the first time.</dd>
+          <dt>Install</dt><dd><code>/plugin install pr-demo@taibo-ai</code></dd>
+        </dl>
+      </div>
+      <div class="ask"><p>Ask your agent</p><code>Fix the resize bug and open a PR.</code></div>
     </div>
     <div class="ba">
       <figure class="before"><figcaption>Without the skill</figcaption>
@@ -75,20 +69,22 @@
       <figure class="after"><figcaption>With pr-demo</figcaption>
         <div class="pr"><b>Demo</b><span>A 70-second video that plays inline in the PR, with captions and a collapsed transcript. Anything QA found broken is said out loud.</span></div></figure>
     </div>
+    <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/pr-demo">Read the skill on GitHub</a>
   </article>
 
-  <article class="skill" id="markdown-authoring">
-    <div class="watch">
-      <video controls preload="none" poster="media/markdown-authoring.jpg"><source src="media/markdown-authoring.mp4" type="video/mp4"><track kind="captions" src="media/markdown-authoring.vtt" srclang="en" label="English"></video>
-    </div>
-    <div class="about">
-      <h3>markdown-authoring</h3>
-      <p>Makes the Markdown an agent writes short, friendly and easy to scan, so it stops reading like an AI wrote it.</p>
-      <dl>
-        <dt>When it runs</dt><dd>Whenever the agent creates or edits a <code>.md</code> file.</dd>
-        <dt>What it changes</dt><dd>Teammate tone, sections that earn their place, flows drawn as Mermaid diagrams, no summaries that repeat the page.</dd>
-      </dl>
-      <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/markdown-authoring">Read the skill</a>
+  <article class="skill workflow" id="markdown-authoring" data-plugin="Building software">
+    <div class="head">
+      <div class="what">
+        <p class="plugin">Building software</p>
+        <h2>markdown-authoring</h2>
+        <p>Makes the Markdown an agent writes short, friendly and easy to scan, so it stops reading like an AI wrote it.</p>
+        <dl>
+          <dt>When it runs</dt><dd>Whenever the agent creates or edits a <code>.md</code> file.</dd>
+          <dt>What it changes</dt><dd>Teammate tone, sections that earn their place, flows drawn as Mermaid diagrams, no summaries that repeat the page.</dd>
+          <dt>Works with</dt><dd><a href="#html-authoring">html-authoring</a>, for docs saved as HTML. The agent recommends it when it writes one.</dd><dt>Install</dt><dd><code>/plugin install markdown-authoring@taibo-ai</code></dd>
+        </dl>
+      </div>
+      <div class="ask"><p>Ask your agent</p><code>Document how the caching layer works in docs/caching.md</code></div>
     </div>
     <div class="ba">
       <figure class="before"><figcaption>Without the skill</figcaption>
@@ -117,73 +113,69 @@ flowchart TD
 
 - Entries expire after 10 minutes.</pre></figure>
     </div>
+    <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/markdown-authoring">Read the skill on GitHub</a>
   </article>
 
-  <article class="skill" id="html-authoring">
-    <div class="watch">
-      <video controls preload="none" poster="media/html-authoring.jpg"><source src="media/html-authoring.mp4" type="video/mp4"><track kind="captions" src="media/html-authoring.vtt" srclang="en" label="English"></video>
-    </div>
-    <div class="about">
-      <h3>html-authoring</h3>
-      <p>The same writing rules for specs and reports saved as HTML, plus the one thing HTML needs: every diagram opens in a lightbox you can zoom.</p>
-      <dl>
-        <dt>When it runs</dt><dd>When the agent writes a standalone <code>.html</code> doc, often under <code>.docs/</code>.</dd>
-        <dt>What it adds</dt><dd>Theme tokens with dark mode, scripts pinned to an exact version, and a check that the biggest diagram fits before it's done.</dd>
-      </dl>
-      <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/html-authoring">Read the skill</a>
+  <article class="skill workflow" id="html-authoring" data-plugin="Building software">
+    <div class="head">
+      <div class="what">
+        <p class="plugin">Building software</p>
+        <h2>html-authoring</h2>
+        <p>The same writing rules for specs and reports saved as HTML, plus the one thing HTML needs: every diagram opens in a lightbox you can zoom.</p>
+        <dl>
+          <dt>When it runs</dt><dd>When the agent writes a standalone <code>.html</code> doc, often under <code>.docs/</code>.</dd>
+          <dt>What it adds</dt><dd>Theme tokens with dark mode, scripts pinned to an exact version, and a check that the biggest diagram fits before it's done.</dd>
+          <dt>Needs</dt><dd><a href="#markdown-authoring">markdown-authoring</a>, for the writing rules. If you don't have it, the agent tells you why and how to add it.</dd><dt>Install</dt><dd><code>/plugin install html-authoring@taibo-ai</code></dd>
+        </dl>
+      </div>
+      <div class="ask"><p>Ask your agent</p><code>Write the spec for the sync service as .docs/sync.html</code></div>
     </div>
     <div class="ba">
       <figure class="before"><figcaption>Without the skill</figcaption><img src="media/html-authoring-before.png" alt="A spec page where a wide diagram is squeezed into the text column and its labels are too small to read." loading="lazy" width="900" height="900"></figure>
       <figure class="after"><figcaption>With html-authoring</figcaption><img src="media/html-authoring-after.png" alt="The same diagram opened in a full-screen lightbox, zoomed in so every label is readable." loading="lazy" width="900" height="900"></figure>
     </div>
+    <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/html-authoring">Read the skill on GitHub</a>
   </article>
-</section>
 
-<!-- ai-home -->
-<section class="plugin home" id="ai-home" aria-labelledby="ai-home-h">
-  <div class="plugin-head">
-    <h2 id="ai-home-h">ai-home</h2>
-    <p>Skills for life outside code: where to buy groceries this week, and parts for the 3D printer.</p>
-    <div class="install"><pre><code>/plugin marketplace add nahueltaibo/ai
-/plugin install ai-home@taibo-ai</code></pre><button class="copy" type="button">Copy</button></div>
-  </div>
-
-  <article class="skill" id="grocery-prices">
-    <div class="watch">
-      <video controls preload="none" poster="media/grocery-prices.jpg"><source src="media/grocery-prices.mp4" type="video/mp4"><track kind="captions" src="media/grocery-prices.vtt" srclang="en" label="English"></video>
-    </div>
-    <div class="about">
-      <h3>grocery-prices</h3>
-      <p>Keeps a price history from your receipts and store sites, then tells you the cheapest store, or split of stores, for this week's list.</p>
-      <dl>
-        <dt>How you use it</dt><dd>Send a receipt photo, or ask "where should I shop on Wednesday?"</dd>
-        <dt>Why it's repeatable</dt><dd>The agent reads receipts and matches products. A small Python script does the math, counting promos and the cost of each extra trip.</dd>
-      </dl>
-      <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/grocery-prices">Read the skill</a>
+  <article class="skill home" id="grocery-prices" data-plugin="At home">
+    <div class="head">
+      <div class="what">
+        <p class="plugin">At home</p>
+        <h2>grocery-prices</h2>
+        <p>Keeps a price history from your receipts and store sites, then tells you the cheapest store, or split of stores, for this week's list.</p>
+        <dl>
+          <dt>How you use it</dt><dd>Send a receipt photo to log prices, then ask where to shop.</dd>
+          <dt>Why it's repeatable</dt><dd>The agent reads receipts and matches products. A small Python script does the math, counting promos and the cost of each extra trip.</dd>
+          <dt>Install</dt><dd><code>/plugin install grocery-prices@taibo-ai</code></dd>
+        </dl>
+      </div>
+      <div class="ask"><p>Ask your agent</p><code>Where should I shop on Wednesday? I have the Greenway card.</code></div>
     </div>
     <div class="ba">
       <figure class="before"><figcaption>Without the skill</figcaption><blockquote>Budget stores are usually cheaper, so Budget Bin is probably your best bet. Prices may vary by location.</blockquote></figure>
       <figure class="after"><figcaption>With grocery-prices</figcaption><blockquote><b>Go to Greenway on Wednesday:</b> $52.28 with the card promo. Splitting with Budget Bin saves 27 cents and adds a trip, and its coffee price is 3 weeks old.</blockquote></figure>
     </div>
+    <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/grocery-prices">Read the skill on GitHub</a>
   </article>
 
-  <article class="skill" id="printable-cad">
-    <div class="watch">
-      <video controls preload="none" poster="media/printable-cad.jpg"><source src="media/printable-cad.mp4" type="video/mp4"><track kind="captions" src="media/printable-cad.vtt" srclang="en" label="English"></video>
-    </div>
-    <div class="about">
-      <h3>printable-cad</h3>
-      <p>Design rules for 3D-printed parts written as build123d code, so they print without supports and actually fit.</p>
-      <dl>
-        <dt>How you use it</dt><dd>Ask for a part: "a wall bracket for a 10 × 3 mm magnet and an M4 screw".</dd>
-        <dt>What it changes</dt><dd>Print orientation comes first, clearances come from real prints, and anything tight gets a test coupon.</dd>
-      </dl>
-      <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/printable-cad">Read the skill</a>
+  <article class="skill home" id="printable-cad" data-plugin="At home">
+    <div class="head">
+      <div class="what">
+        <p class="plugin">At home</p>
+        <h2>printable-cad</h2>
+        <p>Design rules for 3D-printed parts written as build123d code, so they print without supports and actually fit.</p>
+        <dl>
+          <dt>When it runs</dt><dd>When the agent designs or changes a part for an FDM printer.</dd>
+          <dt>What it changes</dt><dd>Print orientation comes first, clearances come from real prints, and anything tight gets a test coupon.</dd>
+          <dt>Works with</dt><dd>The third-party b123d-modeling and dfam-check skills, optional. The agent recommends them when a check can't run.</dd><dt>Install</dt><dd><code>/plugin install printable-cad@taibo-ai</code></dd>
+        </dl>
+      </div>
+      <div class="ask"><p>Ask your agent</p><code>Design a wall bracket for a 10 × 3 mm magnet and an M4 screw.</code></div>
     </div>
     <div class="ba">
       <figure class="before"><figcaption>Without the skill</figcaption>
         <svg class="profile" viewBox="0 0 800 600" role="img" aria-label="Bracket printed upright, with a block of supports under its arm.">
-          <defs><pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#f6e3df"/><line x1="0" y1="0" x2="0" y2="16" stroke="#b2463a" stroke-width="5"/></pattern></defs>
+          <defs><pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#f6e3df"/><line x1="0" y1="0" x2="0" y2="16" stroke="#a63d32" stroke-width="5"/></pattern></defs>
           <line class="bed" x1="60" y1="560" x2="740" y2="560"/>
           <rect class="part" x="200" y="120" width="60" height="440"/><rect class="part" x="260" y="120" width="320" height="50"/><rect class="part" x="530" y="60" width="50" height="60"/>
           <rect class="support" x="264" y="174" width="312" height="382"/>
@@ -198,32 +190,116 @@ flowchart TD
         </svg>
         <p>On its back, the arm is a wall and the hook has a 45° underside.</p></figure>
     </div>
+    <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/printable-cad">Read the skill on GitHub</a>
   </article>
-</section>
 
-<section class="also">
-  <h2>Using GitHub Copilot?</h2>
-  <p>The same plugins install in Copilot CLI with <code>copilot plugin marketplace add nahueltaibo/ai</code>. For Copilot in VS Code or any other agent, install a single skill with <code>gh skill install nahueltaibo/ai &lt;skill&gt; --scope user</code>.</p>
-  <p>The scripts and slides behind every video are in <a href="https://github.com/nahueltaibo/ai/tree/main/demos">demos/</a>, so you can rebuild them with one command.</p>
+  <article class="skill home" id="plan-trip" data-plugin="At home">
+    <div class="head">
+      <div class="what">
+        <p class="plugin">At home</p>
+        <h2>plan-trip</h2>
+        <p>Plans and prices a whole trip (dates, flights and resort, or a cruise) for your actual party, then checks the best options page by page on other sites.</p>
+        <dl>
+          <dt>How you use it</dt><dd>Describe the trip the way you'd tell a friend. It saves a job file, runs the scripts, and sends you a report with links.</dd>
+          <dt>What it adds</dt><dd>Daily price tracking per trip, alerts when a booked stay gets cheaper, and notes on every travel site it learns to read.</dd>
+          <dt>Works with</dt><dd><a href="#trip-routine">trip-routine</a>, to check your tracked trips every night.</dd><dt>Install</dt><dd><code>/plugin install plan-trip@taibo-ai</code></dd>
+        </dl>
+      </div>
+      <div class="ask"><p>Ask your agent</p><code>Plan a trip to the Caribbean for 10 days, all inclusive, for the 4 of us. Kids are 5 and 10.</code></div>
+    </div>
+    <div class="ba">
+      <figure class="before"><figcaption>Without the skill</figcaption><blockquote>Here are some popular all-inclusive resorts in Punta Cana. Prices start around… (one date, two adults, nothing checked)</blockquote></figure>
+      <figure class="after"><figcaption>With plan-trip</figcaption><blockquote>A report that ranks every destination and date pair by the family's total, with each top option checked on its own page and a link to book.</blockquote></figure>
+    </div>
+    <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/plan-trip">Read the skill on GitHub</a>
+  </article>
+
+  <article class="skill home" id="trip-routine" data-plugin="At home">
+    <div class="head">
+      <div class="what">
+        <p class="plugin">At home</p>
+        <h2>trip-routine</h2>
+        <p>Runs the trip builder every night with nobody watching: crawls each tracked trip, fixes sources that broke, and leaves a report of what needs you.</p>
+        <dl>
+          <dt>When it runs</dt><dd>As a nightly scheduled task. It never asks questions, never changes your trips, and never pushes.</dd>
+          <dt>What it fixes</dt><dd>A parser a site broke, with a test that proves the fix, one commit per fix, then a re-run of just that job.</dd>
+          <dt>Needs</dt><dd><a href="#plan-trip">plan-trip</a>, for the crawl scripts and site fixes. If it's missing, the run loads a copy and leaves you a note to install it.</dd><dt>Install</dt><dd><code>/plugin install trip-routine@taibo-ai</code></dd>
+        </dl>
+      </div>
+      <div class="ask"><p>Scheduled task</p><code>Run the trip routine.</code></div>
+    </div>
+    <div class="ba">
+      <figure class="before"><figcaption>Without the skill</figcaption><blockquote>A cron job that runs the crawler. When a site changes, it keeps "succeeding" with no prices, and nobody notices the gap.</blockquote></figure>
+      <figure class="after"><figcaption>With trip-routine</figcaption><blockquote>A morning report that leads with money (a booked stay that's now cheaper, and its deadline), then what it fixed and what's waiting on you.</blockquote></figure>
+    </div>
+    <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/trip-routine">Read the skill on GitHub</a>
+  </article>
+
+</div>
+</div>
+
+<section id="install" class="wrap install">
+  <h2>Install in Claude Code</h2>
+  <div class="cmds">
+    <p>Every skill is its own plugin, so you pick only the ones you want. Add the marketplace once, then install each skill by name.</p>
+    <div class="code"><pre><code>/plugin marketplace add nahueltaibo/ai
+/plugin install <span id="install-name">pr-demo</span>@taibo-ai</code></pre><button class="copy" type="button">Copy</button></div>
+    <p>When a skill needs another one you don't have, it tells you why and how to install it.</p>
+    <p>Using Copilot CLI? Run <code>copilot plugin marketplace add nahueltaibo/ai</code>, then <code>copilot plugin install &lt;skill&gt;@taibo-ai</code>. For Copilot in VS Code or any other agent, use <code>gh skill install nahueltaibo/ai &lt;skill&gt; --scope user</code>.</p>
+    <p>The slides and scripts behind every video are in <a href="https://github.com/nahueltaibo/ai/tree/main/demos">demos/</a>.</p>
+  </div>
 </section>
 </main>
 
-<footer class="bottom">
-  <p>© 2026 Nahuel Taibo. Code and skills are MIT licensed.</p>
-</footer>
+<footer class="wrap bottom"><p>© 2026 Nahuel Taibo. Code and skills are MIT licensed.</p></footer>
 
 <script>
-  for (const b of document.querySelectorAll('.copy')) {
-    b.addEventListener('click', async () => {
-      const text = b.parentElement.querySelector('code').textContent;
-      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
-      catch { b.textContent = 'Select and copy'; }
-      setTimeout(() => { b.textContent = 'Copy'; }, 2000);
-    });
+{
+  const player = document.getElementById('player');
+  const nowName = document.getElementById('now-name');
+  const nowPlugin = document.getElementById('now-plugin');
+  const tiles = [...document.querySelectorAll('.reel a')];
+  const articles = [...document.querySelectorAll('.skill')];
+  const ids = articles.map(a => a.id);
+  const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+  function show(id, play) {
+    if (!ids.includes(id)) id = ids[0];
+    const art = document.getElementById(id);
+    for (const a of articles) a.hidden = a !== art;
+    for (const t of tiles) t.setAttribute('aria-current', String(t.dataset.skill === id));
+    if (player.dataset.skill !== id) {
+      player.dataset.skill = id;
+      player.poster = `media/${id}.jpg`;
+      player.querySelector('source').src = `media/${id}.mp4`;
+      player.querySelector('track').src = `media/${id}.vtt`;
+      player.load();
+    }
+    nowName.textContent = id;
+    nowPlugin.textContent = art.dataset.plugin;
+    document.getElementById('install-name').textContent = id;
+    nowPlugin.className = 'tag ' + (art.classList.contains('home') ? 'home' : 'workflow');
+    if (play) player.play().catch(() => {});
   }
-  // One video at a time.
-  const videos = document.querySelectorAll('video');
-  for (const v of videos) v.addEventListener('play', () => { for (const o of videos) if (o !== v) o.pause(); });
+
+  for (const t of tiles) t.addEventListener('click', e => {
+    e.preventDefault();
+    history.replaceState(null, '', '#' + t.dataset.skill);
+    show(t.dataset.skill, true);
+    document.querySelector('.hero').scrollIntoView({ behavior: smooth() });
+  });
+  addEventListener('hashchange', () => {
+    const id = location.hash.slice(1);
+    if (ids.includes(id)) { show(id, false); document.getElementById(id).scrollIntoView({ behavior: smooth() }); }
+  });
+  show(location.hash.slice(1), false);
+
+  for (const b of document.querySelectorAll('.copy')) b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.parentElement.querySelector('code').textContent); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 2000);
+  });
+}
 </script>
 </body>
 </html>

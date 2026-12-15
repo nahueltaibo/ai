@@ -1,5 +1,5 @@
 /* 1920x1080 slides. build.mjs screenshots each <section class="slide"> on its own. */
-@import url(../site/base.css);
+@import url(base.css);
 
 * { box-sizing: border-box; }
 html, body { margin: 0; background: #888; }

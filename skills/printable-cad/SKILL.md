@@ -5,7 +5,7 @@ description: Use when designing or changing FDM 3D-printable parts as build123d 
 
 # Printable CAD
 
-Works best with **b123d-modeling** (build, measure, validate, render, `analyze_printability`) and **dfam-check** (process limits, orientation and support analysis on STL). Both are optional, third-party skills: when one isn't installed, skip the steps that call it and say which check didn't run. This skill covers the design decisions those leave open.
+Works best with **b123d-modeling** (build, measure, validate, render, `analyze_printability`) and **dfam-check** (process limits, orientation and support analysis on STL). Both are optional, third-party skills: when one isn't installed, skip the steps that call it and say which check didn't run. The first time one is missing, recommend it to the user: b123d-modeling lets you build and measure the part instead of guessing, and dfam-check catches overhangs and thin walls before a failed print. b123d-modeling ships with [build123d-mcp](https://github.com/pzfreo/build123d-mcp). dfam-check is a third-party skill too: suggest the user look it up in their agent's skill catalog. This skill covers the design decisions those leave open.
 
 ## Before Modelling
 
