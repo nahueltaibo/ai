@@ -52,13 +52,13 @@ h1, h2 { margin: 0; letter-spacing: -0.02em; }
 .tag.home { color: var(--home-dark); }
 
 /* reel: one tile per skill, the current one framed */
-.reel { list-style: none; margin: 0; padding: 0 0 48px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.reel { list-style: none; margin: 0; padding: 0 0 48px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
 .reel a { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 10px; text-decoration: none; height: 100%; }
 .reel a:hover { background: var(--navy-2); }
 .reel a[aria-current="true"] { background: var(--navy-2); outline: 2px solid var(--wf-dark); }
 .reel a.home[aria-current="true"] { outline-color: var(--home-dark); }
 .reel img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; display: block; }
-.reel b { font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
+.reel b { font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
 .reel span { font-size: 13px; color: var(--wf-dark); }
 .reel .home span { color: var(--home-dark); }
 
@@ -114,9 +114,12 @@ h1, h2 { margin: 0; letter-spacing: -0.02em; }
 .bottom { padding-block: 24px 40px; color: var(--dim); font-size: 14px; border-top: 1px solid var(--navy-2); }
 .bottom p { margin: 0; }
 
+@media (max-width: 1100px) {
+  .reel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 32px; }
+  .reel li { flex: 0 0 190px; scroll-snap-align: start; }
+}
 @media (max-width: 760px) {
-  .reel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 32px; }
-  .reel li { flex: 0 0 44%; scroll-snap-align: start; }
+  .reel li { flex-basis: 44%; }
   .ba { grid-template-columns: minmax(0, 1fr); }
   .what dl { grid-template-columns: minmax(0, 1fr); }
   .what dd { margin-bottom: 6px; }

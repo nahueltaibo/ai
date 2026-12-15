@@ -6,7 +6,7 @@
 <title>Nahuel Taibo · AI skills</title>
 <meta name="description" content="Open-source skills for Claude Code and GitHub Copilot, each with a short narrated video of what it does.">
 <meta property="og:title" content="Skills I give my AI agents">
-<meta property="og:description" content="Five open-source skills for Claude Code and GitHub Copilot. Pick one and watch it work.">
+<meta property="og:description" content="Seven open-source skills for Claude Code and GitHub Copilot. Pick one and watch it work.">
 <meta property="og:image" content="media/pr-demo.jpg">
 <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
@@ -22,7 +22,7 @@
 <section class="hero wrap">
   <div class="intro">
     <h1>Skills I give my AI agents</h1>
-    <p>Five open-source skills for Claude Code and GitHub Copilot. Pick one and watch it work. Every video here was recorded and narrated by the <a href="#pr-demo">pr-demo</a> skill.</p>
+    <p>Seven open-source skills for Claude Code and GitHub Copilot. Pick one and watch it work. Every video here was recorded and narrated by the <a href="#pr-demo">pr-demo</a> skill.</p>
     <a class="cta" href="#install">Install the plugins</a>
   </div>
   <div class="stage">
@@ -41,6 +41,8 @@
     <li><a href="#html-authoring" data-skill="html-authoring" class="workflow"><img src="media/html-authoring.jpg" alt="" width="1280" height="720" loading="lazy"><b>html-authoring</b><span>ai-workflow</span></a></li>
     <li><a href="#grocery-prices" data-skill="grocery-prices" class="home"><img src="media/grocery-prices.jpg" alt="" width="1280" height="720" loading="lazy"><b>grocery-prices</b><span>ai-home</span></a></li>
     <li><a href="#printable-cad" data-skill="printable-cad" class="home"><img src="media/printable-cad.jpg" alt="" width="1280" height="720" loading="lazy"><b>printable-cad</b><span>ai-home</span></a></li>
+    <li><a href="#plan-trip" data-skill="plan-trip" class="home"><img src="media/plan-trip.jpg" alt="" width="1280" height="720" loading="lazy"><b>plan-trip</b><span>ai-home</span></a></li>
+    <li><a href="#trip-routine" data-skill="trip-routine" class="home"><img src="media/trip-routine.jpg" alt="" width="1280" height="720" loading="lazy"><b>trip-routine</b><span>ai-home</span></a></li>
   </ul>
 </section>
 
@@ -184,6 +186,46 @@ flowchart TD
         <p>On its back, the arm is a wall and the hook has a 45° underside.</p></figure>
     </div>
     <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/printable-cad">Read the skill on GitHub</a>
+  </article>
+
+  <article class="skill home" id="plan-trip" data-plugin="ai-home">
+    <div class="head">
+      <div class="what">
+        <p class="plugin">ai-home</p>
+        <h2>plan-trip</h2>
+        <p>Plans and prices a whole trip (dates, flights and resort, or a cruise) for your actual party, then checks the best options page by page on other sites.</p>
+        <dl>
+          <dt>How you use it</dt><dd>Describe the trip the way you'd tell a friend. It saves a job file, runs the scripts, and sends you a report with links.</dd>
+          <dt>What it adds</dt><dd>Daily price tracking per trip, alerts when a booked stay gets cheaper, and notes on every travel site it learns to read.</dd>
+        </dl>
+      </div>
+      <div class="ask"><p>Ask your agent</p><code>Plan a trip to the Caribbean for 10 days, all inclusive, for the 4 of us. Kids are 5 and 10.</code></div>
+    </div>
+    <div class="ba">
+      <figure class="before"><figcaption>Without the skill</figcaption><blockquote>Here are some popular all-inclusive resorts in Punta Cana. Prices start around… (one date, two adults, nothing checked)</blockquote></figure>
+      <figure class="after"><figcaption>With plan-trip</figcaption><blockquote>A report that ranks every destination and date pair by the family's total, with each top option checked on its own page and a link to book.</blockquote></figure>
+    </div>
+    <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/plan-trip">Read the skill on GitHub</a>
+  </article>
+
+  <article class="skill home" id="trip-routine" data-plugin="ai-home">
+    <div class="head">
+      <div class="what">
+        <p class="plugin">ai-home</p>
+        <h2>trip-routine</h2>
+        <p>Runs the trip builder every night with nobody watching: crawls each tracked trip, fixes sources that broke, and leaves a report of what needs you.</p>
+        <dl>
+          <dt>When it runs</dt><dd>As a nightly scheduled task. It never asks questions, never changes your trips, and never pushes.</dd>
+          <dt>What it fixes</dt><dd>A parser a site broke, with a test that proves the fix, one commit per fix, then a re-run of just that job.</dd>
+        </dl>
+      </div>
+      <div class="ask"><p>Scheduled task</p><code>Run the trip routine.</code></div>
+    </div>
+    <div class="ba">
+      <figure class="before"><figcaption>Without the skill</figcaption><blockquote>A cron job that runs the crawler. When a site changes, it keeps "succeeding" with no prices, and nobody notices the gap.</blockquote></figure>
+      <figure class="after"><figcaption>With trip-routine</figcaption><blockquote>A morning report that leads with money (a booked stay that's now cheaper, and its deadline), then what it fixed and what's waiting on you.</blockquote></figure>
+    </div>
+    <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/trip-routine">Read the skill on GitHub</a>
   </article>
 
 </div>

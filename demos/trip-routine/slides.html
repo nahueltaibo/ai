@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" class="home"><head><meta charset="utf-8"><link rel="stylesheet" href="../slides.css">
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .mermaid svg { width: 100%; height: auto; max-height: 860px; }
+</style></head><body>
+
+<section class="slide title" id="s1">
+  <p class="plugin">ai-home</p>
+  <h1>trip-routine</h1>
+  <p class="lede">Runs the trip builder every night with nobody watching, fixes what broke, and leaves you a short report in the morning.</p>
+</section>
+
+<section class="slide" id="s2">
+  <h2>Price tracking breaks quietly</h2>
+  <ul class="points">
+    <li>Travel sites change their pages, and a scraper starts reading nothing.</li>
+    <li>A bot check blocks one site, and that night's prices are missing.</li>
+    <li>You only notice days later, when the trend has a gap.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s3">
+  <div class="two">
+    <ul class="points">
+      <li>Crawls every scheduled trip in the background.</li>
+      <li>Reads each job's health: ok, degraded or failed.</li>
+      <li>Fixes a broken parser with a test that proves it, commits, and re-runs just that job.</li>
+      <li>Meanwhile, explores one new travel site.</li>
+    </ul>
+    <pre class="mermaid">flowchart TD
+    A[Read schedule, learnings,<br/>open items] --> B[Crawl in background]
+    B --> H[Read run health]
+    H --> F{Can it fix it?}
+    F -- yes --> P[Fix, test, commit,<br/>re-run that job] --> H
+    F -- needs you --> N[Add to open items]
+    H -- all handled --> V[Validate top options]
+    V --> R[Publish report]
+    N --> R</pre>
+  </div>
+</section>
+
+<section class="slide" id="s4">
+  <h2>Rules it never breaks</h2>
+  <ul class="points">
+    <li>It never asks a question. It picks the safest option and writes down why.</li>
+    <li>It never changes your trip: destinations, dates and party are yours.</li>
+    <li>One fix per commit, only with tests passing, and it never pushes.</li>
+    <li>Three hours at most, then it publishes what it has.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s5">
+  <h2>What you wake up to</h2>
+  <div class="chat">
+    <div class="agent"><b>Needs you</b>, money first: a booked stay is cheaper now, with its cancellation deadline. Then anything only you can decide, like a bot check to clear.
+      <ol><li>Which jobs ran, and how healthy each was</li><li>What it fixed overnight, with the commits</li><li>Price moves worth knowing about</li></ol></div>
+    <div class="you">You answer an open item in a file. Tomorrow's run acts on it.</div>
+  </div>
+</section>
+
+<section class="slide" id="s6">
+  <h2>A silent gap, or a morning report</h2>
+  <div class="compare">
+    <div class="side before"><span class="tag">Without the skill</span>
+      <div class="panel">A cron job that runs the crawler. When a site changes, it keeps "succeeding" with no prices, and nobody looks.</div></div>
+    <div class="side after"><span class="tag">With trip-routine</span>
+      <div class="panel">Breaks get fixed and tested overnight. What it can't fix is waiting for you, with what it tried.</div></div>
+  </div>
+</section>
+
+<section class="slide install" id="s7">
+  <h2>Install</h2>
+<pre>/plugin marketplace add nahueltaibo/ai
+/plugin install ai-home@taibo-ai</pre>
+  <p class="lede">Schedule it as a nightly task. It drives the plan-trip skill, which comes in the same plugin.</p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables: { fontFamily: 'Atkinson', fontSize: '24px', primaryColor: '#f8faf6', primaryBorderColor: '#a8691b', lineColor: '#56625c', primaryTextColor: '#17201c' } });
+  window.slidesReady = document.fonts.ready.then(() => mermaid.run({ querySelector: '.mermaid' }));
+</script>
+</body></html>
