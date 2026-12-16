@@ -85,6 +85,7 @@ Pull these out of the request. Use the defaults when something isn't mentioned, 
 | `nights` | "about 10 days" → `"9-11"`; "a week" → `"6-8"`; exact → single number | — |
 | `adults`, `children` | Count the travellers. Children need **ages** (they change flight and resort prices) | Ask for kids' ages if missing |
 | `all_inclusive` | `true` if they say all-inclusive / AI | `false` |
+| `beach` | `true` for "on the beach" / beachfront. It asks Google for beachfront resorts; listings don't say so reliably, so tell the user to confirm | `false` |
 | `min_stars`, `min_rating`, `min_reviews` | "nice", "4-star+", "well reviewed"… For families/AI use 4★, 4.2+, 300+ reviews | 0 / 4.0 / 50 |
 | `max_stops` | Families or short trips: `1`. "Nonstop only": `0` | none |
 | `avoid_layovers` | `["us"]` for "no US connections", or city words like `["miami"]`. Connecting through the US needs a US visa or ESTA for many passports, so **ask** when you don't know the travellers' documents | none |
@@ -142,6 +143,22 @@ tripbuilder calendar toronto PUJ 2027-03-13 2027-03-23 --adults 2 --children 5,1
 tripbuilder flights toronto PUJ 2027-03-13 2027-03-23 --adults 2 --children 5,10
 tripbuilder hotels "Punta Cana" 2027-03-13 2027-03-23 --adults 2 --children 5,10 --all-inclusive
 ```
+
+## Group trips
+
+For several families travelling together, add a `families` list instead of `adults`/`children`. Each family gets its own flights (Google caps a search at 9 passengers) and its own room. An option only counts when one resort qualifies for **every** family on the same dates, and options rank by the group total:
+
+```json
+"families": [
+  {"name": "Your family", "adults": 2, "children": [5, 10]},
+  {"name": "Family of 5", "adults": 2, "children": [7, 7, 10]},
+  {"name": "Family of 3", "adults": 2, "children": [10], "from": "toronto"}
+]
+```
+
+- The largest family drives the calendar pass and is searched first. A date pair is dropped as soon as no resort works for it, so dead destinations cost no extra page loads.
+- `crawl` writes HTML + JSON: the group total, each family's flights, room and total, per-family links, and the dates that didn't work and why.
+- Group jobs skip price history, the watchlist and packages for now.
 
 ## Cruises
 
