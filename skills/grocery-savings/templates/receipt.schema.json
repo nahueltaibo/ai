@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Grocery receipt",
+  "type": "object",
+  "required": ["store", "date", "lines"],
+  "properties": {
+    "store": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "banner": {"type": "string", "description": "nofrills, foodbasics, freshco, walmart, metro, loblaws, superstore, sobeys, costco, ..."},
+        "name": {"type": "string", "description": "As printed, e.g. Maple No Frills Toronto"},
+        "address": {"type": "string"}
+      }
+    },
+    "date": {"type": "string", "description": "YYYY-MM-DD. No Frills prints YY/MM/DD."},
+    "subtotal": {"type": "number"},
+    "tax": {"type": "number"},
+    "total": {"type": "number"},
+    "points_earned": {"type": "integer", "description": "Loyalty points earned on this receipt"},
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["raw_name", "line_total"],
+        "properties": {
+          "department": {"type": "string", "description": "e.g. DAIRY from '22-DAIRY'"},
+          "code": {"type": "string", "description": "UPC or PLU as printed"},
+          "raw_name": {"type": "string"},
+          "qty": {"type": "number", "description": "Count, or kg when unit is kg"},
+          "unit": {"enum": ["each", "kg"]},
+          "unit_price": {"type": "number", "description": "Per item, or per kg"},
+          "line_total": {"type": "number", "description": "Before discount lines"},
+          "discount": {"type": "number", "description": "Negative, from lines like 'Member Pricing -0.25'"},
+          "product": {
+            "type": "object",
+            "required": ["name", "group"],
+            "properties": {
+              "name": {"type": "string", "description": "Expanded name, e.g. Armstrong old cheddar 400 g"},
+              "brand": {"type": "string"},
+              "size_value": {"type": "number"},
+              "size_unit": {"enum": ["g", "kg", "ml", "L", "ct", "lb", "oz"]},
+              "group": {"type": "string", "description": "What they'd accept instead, e.g. old cheddar"},
+              "compare_unit": {"enum": ["kg", "L", "unit"]}
+            }
+          }
+        }
+      }
+    }
+  }
+}

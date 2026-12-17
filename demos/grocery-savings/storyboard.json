@@ -1,0 +1,14 @@
+{
+  "voice": "af_heart",
+  "scenes": [
+    {"image": "slides/s1.png", "say": "Grocery savings. A skill that tells you where to do this week's shopping."},
+    {"image": "slides/s2.png", "say": "Ask a plain agent which store is cheapest and it guesses. It doesn't know what you paid last week, prices change every few days, and it forgets that a second store costs you a trip."},
+    {"image": "slides/s3.png", "say": "This skill keeps your own price history. Send it a receipt photo and a script reads every line and remembers each product. It also checks this week's flyers and the store websites for the things you usually buy. Scripts do the matching and the math, so the same data always gives the same answer."},
+    {"image": "slides/s4.png", "say": "After each receipt, it tells you what was cheaper elsewhere. Here, thirteen dollars, mostly on coffee at Harvest."},
+    {"image": "slides/s5.png", "say": "When it's time to shop, you just ask. Where should I shop on Wednesday? I have the Greenway card."},
+    {"image": "slides/s6.png", "say": "Here's the real output on sample data. Greenway wins with the Wednesday card promo. Adding Harvest would save about four dollars, but that's under your five dollar minimum for an extra stop."},
+    {"image": "slides/s7.png", "say": "It can also check the flyers every morning, and email you only when something you usually buy is well below its usual price."},
+    {"image": "slides/s8.png", "say": "So instead of a guess, you get a clear answer and a list to shop from, with promos and trips already counted."},
+    {"image": "slides/s9.png", "say": "Install the grocery savings plugin from the taibo-ai marketplace. It creates its own database the first time you use it."}
+  ]
+}

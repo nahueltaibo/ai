@@ -39,7 +39,7 @@
     <li><a href="#pr-demo" data-skill="pr-demo" class="workflow"><img src="media/pr-demo.jpg" alt="" width="1280" height="720"><b>pr-demo</b><span>Building software</span></a></li>
     <li><a href="#markdown-authoring" data-skill="markdown-authoring" class="workflow"><img src="media/markdown-authoring.jpg" alt="" width="1280" height="720" loading="lazy"><b>markdown-authoring</b><span>Building software</span></a></li>
     <li><a href="#html-authoring" data-skill="html-authoring" class="workflow"><img src="media/html-authoring.jpg" alt="" width="1280" height="720" loading="lazy"><b>html-authoring</b><span>Building software</span></a></li>
-    <li><a href="#grocery-prices" data-skill="grocery-prices" class="home"><img src="media/grocery-prices.jpg" alt="" width="1280" height="720" loading="lazy"><b>grocery-prices</b><span>At home</span></a></li>
+    <li><a href="#grocery-savings" data-skill="grocery-savings" class="home"><img src="media/grocery-savings.jpg" alt="" width="1280" height="720" loading="lazy"><b>grocery-savings</b><span>At home</span></a></li>
     <li><a href="#printable-cad" data-skill="printable-cad" class="home"><img src="media/printable-cad.jpg" alt="" width="1280" height="720" loading="lazy"><b>printable-cad</b><span>At home</span></a></li>
     <li><a href="#plan-trip" data-skill="plan-trip" class="home"><img src="media/plan-trip.jpg" alt="" width="1280" height="720" loading="lazy"><b>plan-trip</b><span>At home</span></a></li>
     <li><a href="#trip-routine" data-skill="trip-routine" class="home"><img src="media/trip-routine.jpg" alt="" width="1280" height="720" loading="lazy"><b>trip-routine</b><span>At home</span></a></li>
@@ -137,25 +137,25 @@ flowchart TD
     <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/html-authoring">Read the skill on GitHub</a>
   </article>
 
-  <article class="skill home" id="grocery-prices" data-plugin="At home">
+  <article class="skill home" id="grocery-savings" data-plugin="At home">
     <div class="head">
       <div class="what">
         <p class="plugin">At home</p>
-        <h2>grocery-prices</h2>
-        <p>Keeps a price history from your receipts and store sites, then tells you the cheapest store, or split of stores, for this week's list.</p>
+        <h2>grocery-savings</h2>
+        <p>Keeps a price history from your receipts, weekly flyers and store sites, then tells you the cheapest store, or split of stores, for this week's list. Built for Canadian chains.</p>
         <dl>
-          <dt>How you use it</dt><dd>Send a receipt photo to log prices, then ask where to shop.</dd>
+          <dt>How you use it</dt><dd>Send a receipt photo to log prices, then ask where to shop. It can also email you when something you usually buy is on sale.</dd>
           <dt>Why it's repeatable</dt><dd>The agent reads receipts and matches products. A small Python script does the math, counting promos and the cost of each extra trip.</dd>
-          <dt>Install</dt><dd><code>/plugin install grocery-prices@taibo-ai</code></dd>
+          <dt>Install</dt><dd><code>/plugin install grocery-savings@taibo-ai</code></dd>
         </dl>
       </div>
       <div class="ask"><p>Ask your agent</p><code>Where should I shop on Wednesday? I have the Greenway card.</code></div>
     </div>
     <div class="ba">
-      <figure class="before"><figcaption>Without the skill</figcaption><blockquote>Budget stores are usually cheaper, so Budget Bin is probably your best bet. Prices may vary by location.</blockquote></figure>
-      <figure class="after"><figcaption>With grocery-prices</figcaption><blockquote><b>Go to Greenway on Wednesday:</b> $52.28 with the card promo. Splitting with Budget Bin saves 27 cents and adds a trip, and its coffee price is 3 weeks old.</blockquote></figure>
+      <figure class="before"><figcaption>Without the skill</figcaption><blockquote>Budget stores are usually cheaper, so Thrifty is probably your best bet. Prices may vary by location.</blockquote></figure>
+      <figure class="after"><figcaption>With grocery-savings</figcaption><blockquote><b>Go to Greenway on Wednesday:</b> $54.57 with the card promo. Adding Harvest saves $4.07 on coffee and butter, which is under your $5 minimum for an extra stop.</blockquote></figure>
     </div>
-    <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/grocery-prices">Read the skill on GitHub</a>
+    <a class="src" href="https://github.com/nahueltaibo/ai/tree/main/skills/grocery-savings">Read the skill on GitHub</a>
   </article>
 
   <article class="skill home" id="printable-cad" data-plugin="At home">

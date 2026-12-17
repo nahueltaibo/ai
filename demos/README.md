@@ -4,7 +4,7 @@ The narrated videos on the [site](https://nahueltaibo.github.io/ai/). Each folde
 
 ```bash
 bash demos/build.sh                  # every skill
-bash demos/build.sh grocery-prices   # just one
+bash demos/build.sh grocery-savings   # just one
 ```
 
 It renders the slides, runs the clips, then hands the storyboard to the `pr-demo` skill's `make_demo.py`. Output goes to `demos/out/` (not committed): `<skill>.mp4`, `.vtt`, a `.jpg` poster, and any before/after stills.
@@ -17,4 +17,4 @@ Videos stay out of git. The Pages workflow runs `build.sh` on every deploy and c
 
 - Needs node with Playwright and the `pr-demo` tools (the script runs its `setup.sh`, which installs them on first use).
 - Pages load Mermaid from jsDelivr. Set `MERMAID_JS` to a local `mermaid.min.js` to build offline.
-- `grocery-prices/data/` is sample data with made-up stores. `pr-demo` shows the grocery-prices player page, so the script builds it last.
+- `grocery-savings/sample.py` builds the sample database (made-up stores) and prints the real `gs.py` output its slides show. `pr-demo` shows the grocery-savings player page, so the script builds it last.

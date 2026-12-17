@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" class="home"><head><meta charset="utf-8"><link rel="stylesheet" href="../slides.css"></head><body>
+
+<section class="slide title" id="s1">
+  <p class="plugin">At home</p>
+  <h1>grocery-savings</h1>
+  <p class="lede">Tells you where to do this week's shopping, from your own receipts, this week's flyers and the store sites.</p>
+</section>
+
+<section class="slide" id="s2">
+  <h2>Ask a plain agent and it guesses</h2>
+  <ul class="points">
+    <li>It doesn't know what you paid last week.</li>
+    <li>Store prices and flyers change every few days.</li>
+    <li>It forgets that a second store costs you a trip.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s3">
+  <h2>Your own price history, and scripts that do the math</h2>
+  <ul class="points">
+    <li>Send a receipt photo. A script reads every line, multi-buys and weighed produce included, and remembers each product.</li>
+    <li>It checks this week's flyers and the store sites for the things you usually buy.</li>
+    <li>Scripts match products and plan your list, counting trips and card promos. Same data, same answer.</li>
+  </ul>
+</section>
+
+<section class="slide" id="s4">
+  <h2>Was anything cheaper elsewhere?</h2>
+<pre class="term"><span class="dim">Greenway, 2026-12-10, $54.32</span>
+
+Lavazza Qualita Rossa 1 kg   paid $24.99   Harvest  $17.99/kg   <span class="ok">save $7.00</span>
+Lactantia butter 454 g       paid  $6.99   Harvest   $9.89/kg   <span class="ok">save $2.50</span>
+Greenway quick oats 1 kg     paid  $3.99   Thrifty   $2.99/kg   <span class="ok">save $1.00</span>
+Barilla spaghetti 900 g      paid  $5.98   Thrifty   $2.77/kg   <span class="ok">save $1.00</span>
+
+Possible saving: <span class="hi">$13.00</span> ($10.50 on identical items)</pre>
+  <p class="note">Real output of <code>gs.py compare</code> on sample data, shortened. Store names are made up.</p>
+</section>
+
+<section class="slide" id="s5">
+  <h2>Then you just ask</h2>
+  <div class="chat">
+    <div class="you">Where should I shop on Wednesday? I have the Greenway card.</div>
+    <div class="agent">Saving your list, then planning it:
+      <ol><li><code>gs.py plan list.txt --day wed</code></li><li>Turning the plan into a shopping list</li></ol></div>
+  </div>
+</section>
+
+<section class="slide" id="s6">
+<pre class="term"><span class="dim">### Greenway (on your usual trip)</span>
+coffee beans (1 kg)   $24.99   next best: Harvest Market $17.99
+milk (4 L)            $11.58   next best: Thrifty $9.98
+butter, eggs, oats, spaghetti, bananas ...
+
+Subtotal $60.63, 10% off Wednesdays (greenway-card) <span class="ok">-$6.06</span>
+<span class="hi">Total $54.57</span>
+
+Other options: Greenway + Harvest $50.50
+  <span style="color:#ffb38a">(saves under your $5 minimum per extra stop)</span></pre>
+  <p class="note">Real output of <code>gs.py plan</code> on sample data, shortened.</p>
+</section>
+
+<section class="slide" id="s7">
+  <h2>And it tells you when a deal is worth it</h2>
+<pre class="term"><span class="dim">Subject: Grocery deal: butter</span>
+
+Butter: <span class="ok">36% below usual</span> at Harvest, until 2026-12-23.
+Lactantia Butter 454 g, $4.49 ($9.89/kg vs your usual $15.40/kg).</pre>
+  <p class="note">A daily check emails you only when something you usually buy is well below its usual price.</p>
+</section>
+
+<section class="slide" id="s8">
+  <h2>A guess, or a list you can shop from</h2>
+  <div class="compare">
+    <div class="side before"><span class="tag">Without the skill</span>
+      <div class="panel">"Budget stores are usually cheaper, so Thrifty is probably your best bet. Prices may vary by location."</div></div>
+    <div class="side after"><span class="tag">With grocery-savings</span>
+      <div class="panel"><b>Go to Greenway on Wednesday.</b> $54.57 with the card promo. Adding Harvest saves $4.07 on coffee and butter, which is under your $5 minimum for an extra stop.<br><br>Greenway list: milk ×2, eggs, oats, coffee beans, 1.5 kg bananas, spaghetti ×2, butter.</div></div>
+  </div>
+</section>
+
+<section class="slide install" id="s9">
+  <h2>Install</h2>
+<pre>/plugin marketplace add nahueltaibo/ai
+/plugin install grocery-savings@taibo-ai</pre>
+  <p class="lede">It creates its own database the first time you use it. Built for Canadian chains.</p>
+</section>
+</body></html>

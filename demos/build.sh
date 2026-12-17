@@ -13,7 +13,7 @@ skills=("$@")
 if [ ${#skills[@]} -eq 0 ]; then
   for sb in "$HERE"/*/storyboard.json; do skills+=("$(basename "$(dirname "$sb")")"); done
 fi
-# pr-demo shows the grocery-prices player page, so it goes last.
+# pr-demo shows the grocery-savings player page, so it goes last.
 ordered=()
 for s in "${skills[@]}"; do [ "$s" = pr-demo ] || ordered+=("$s"); done
 for s in "${skills[@]}"; do [ "$s" = pr-demo ] && ordered+=("$s"); done

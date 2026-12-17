@@ -1,0 +1,833 @@
+{
+ "store": {
+  "banner": "nofrills",
+  "name": "Maple No Frills Toronto",
+  "address": "1000 Bay St, Toronto, ON"
+ },
+ "date": "2026-12-05",
+ "subtotal": 555.71,
+ "tax": 16.57,
+ "total": 572.28,
+ "points_earned": 2000,
+ "lines": [
+  {
+   "department": "GROCERY",
+   "code": "05565363214",
+   "raw_name": "DARE CRACKERS",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 2.25,
+   "line_total": 2.25,
+   "discount": -0.25,
+   "product": {
+    "name": "Dare crackers",
+    "group": "crackers",
+    "brand": "Dare"
+   }
+  },
+  {
+   "department": "GROCERY",
+   "code": "05620092646",
+   "raw_name": "FRENCH KETCHUP",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 4.29,
+   "line_total": 4.29,
+   "product": {
+    "name": "French's ketchup 750 ml",
+    "group": "ketchup",
+    "brand": "French's",
+    "size_value": 750,
+    "size_unit": "ml"
+   }
+  },
+  {
+   "department": "GROCERY",
+   "code": "05800031285",
+   "raw_name": "PALM DISH ORANGE",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 2.5,
+   "line_total": 2.5,
+   "product": {
+    "name": "Palmolive dish soap orange",
+    "group": "dish soap",
+    "brand": "Palmolive"
+   }
+  },
+  {
+   "department": "GROCERY",
+   "code": "05849646979",
+   "raw_name": "STRD CANDY ORIG",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 2.5,
+   "line_total": 2.5,
+   "product": {
+    "name": "Starburst candy original",
+    "group": "candy",
+    "brand": "Starburst"
+   }
+  },
+  {
+   "department": "GROCERY",
+   "code": "06038314162",
+   "raw_name": "NN SCO POTATO CR",
+   "qty": 2,
+   "unit": "each",
+   "unit_price": 2.0,
+   "line_total": 4.0,
+   "product": {
+    "name": "No Name scalloped potatoes",
+    "group": "scalloped potatoes",
+    "brand": "No Name"
+   }
+  },
+  {
+   "department": "GROCERY",
+   "code": "06038387843",
+   "raw_name": "PC DELUXE NUTS",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 26.0,
+   "line_total": 26.0,
+   "product": {
+    "name": "PC deluxe mixed nuts",
+    "group": "mixed nuts",
+    "brand": "PC"
+   }
+  },
+  {
+   "department": "GROCERY",
+   "code": "06041005394",
+   "raw_name": "SUNCHIPS SNK",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 5.0,
+   "line_total": 5.0,
+   "product": {
+    "name": "SunChips",
+    "group": "sunchips",
+    "brand": "SunChips"
+   }
+  },
+  {
+   "department": "GROCERY",
+   "code": "06041005472",
+   "raw_name": "CHEETOS CRUNCHY",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 4.5,
+   "line_total": 4.5,
+   "product": {
+    "name": "Cheetos crunchy",
+    "group": "cheetos",
+    "brand": "Cheetos"
+   }
+  },
+  {
+   "department": "GROCERY",
+   "code": "06041006103",
+   "raw_name": "LAY'S CHIPS",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 4.0,
+   "line_total": 4.0,
+   "product": {
+    "name": "Lay's potato chips",
+    "group": "potato chips",
+    "brand": "Lay's"
+   }
+  },
+  {
+   "department": "GROCERY",
+   "code": "06041090122",
+   "raw_name": "TOST CHIPS",
+   "qty": 2,
+   "unit": "each",
+   "unit_price": 4.49,
+   "line_total": 8.98,
+   "product": {
+    "name": "Tostitos tortilla chips",
+    "group": "tortilla chips",
+    "brand": "Tostitos"
+   }
+  },
+  {
+   "department": "GROCERY",
+   "code": "06700001199",
+   "raw_name": "FANTA ORG AL CN",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 13.99,
+   "line_total": 13.99,
+   "product": {
+    "name": "Fanta orange 12 x 355 ml",
+    "group": "fanta orange",
+    "brand": "Fanta",
+    "size_value": 4.26,
+    "size_unit": "L"
+   }
+  },
+  {
+   "department": "GROCERY",
+   "code": "06700010749",
+   "raw_name": "COCA-COLA ZERO",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 13.99,
+   "line_total": 13.99,
+   "product": {
+    "name": "Coca-Cola Zero 12 x 355 ml",
+    "group": "coke zero",
+    "brand": "Coca-Cola",
+    "size_value": 4.26,
+    "size_unit": "L"
+   }
+  },
+  {
+   "department": "GROCERY",
+   "code": "06748930279",
+   "raw_name": "GLAD KC TALL FBR",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 13.99,
+   "line_total": 13.99,
+   "product": {
+    "name": "Glad kitchen catcher tall bags",
+    "group": "kitchen garbage bags",
+    "brand": "Glad"
+   }
+  },
+  {
+   "department": "GROCERY",
+   "code": "06849300004",
+   "raw_name": "ICE RIVR DISTIL",
+   "qty": 2,
+   "unit": "each",
+   "unit_price": 1.29,
+   "line_total": 2.58,
+   "product": {
+    "name": "Ice River distilled water 4 L",
+    "group": "distilled water",
+    "brand": "Ice River",
+    "size_value": 4,
+    "size_unit": "L"
+   }
+  },
+  {
+   "department": "DAIRY",
+   "code": "06112010233",
+   "raw_name": "ARMS CHED OLD",
+   "qty": 4,
+   "unit": "each",
+   "unit_price": 4.99,
+   "line_total": 19.96,
+   "product": {
+    "name": "Armstrong old cheddar 400 g",
+    "group": "old cheddar",
+    "brand": "Armstrong",
+    "size_value": 400,
+    "size_unit": "g"
+   }
+  },
+  {
+   "department": "DAIRY",
+   "code": "06112010235",
+   "raw_name": "ARMS CHED MRBL",
+   "qty": 4,
+   "unit": "each",
+   "unit_price": 4.99,
+   "line_total": 19.96,
+   "product": {
+    "name": "Armstrong marble cheddar 400 g",
+    "group": "marble cheddar",
+    "brand": "Armstrong",
+    "size_value": 400,
+    "size_unit": "g"
+   }
+  },
+  {
+   "department": "DAIRY",
+   "code": "06112010254",
+   "raw_name": "ARMS MARBL FIEST",
+   "qty": 4,
+   "unit": "each",
+   "unit_price": 4.99,
+   "line_total": 19.96,
+   "product": {
+    "name": "Armstrong marble fiesta shredded cheese",
+    "group": "shredded cheese",
+    "brand": "Armstrong",
+    "size_value": 320,
+    "size_unit": "g"
+   }
+  },
+  {
+   "department": "DAIRY",
+   "code": "06609612330",
+   "raw_name": "BUTTER SALTD",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 4.99,
+   "line_total": 4.99,
+   "product": {
+    "name": "Salted butter 454 g",
+    "group": "butter",
+    "size_value": 454,
+    "size_unit": "g"
+   }
+  },
+  {
+   "department": "DAIRY",
+   "code": "06609612345",
+   "raw_name": "LACT BUTTER",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 4.99,
+   "line_total": 4.99,
+   "product": {
+    "name": "Lactantia butter 454 g",
+    "group": "butter",
+    "brand": "Lactantia",
+    "size_value": 454,
+    "size_unit": "g"
+   }
+  },
+  {
+   "department": "DAIRY",
+   "code": "06680000004",
+   "raw_name": "HOMO 4LI",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 7.44,
+   "line_total": 7.44,
+   "product": {
+    "name": "Homogenized milk 4 L",
+    "group": "milk 3.25%",
+    "size_value": 4,
+    "size_unit": "L"
+   }
+  },
+  {
+   "department": "DAIRY",
+   "code": "06810089597",
+   "raw_name": "PHILA SOFT PLAIN",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 3.99,
+   "line_total": 3.99,
+   "product": {
+    "name": "Philadelphia soft cream cheese plain 227 g",
+    "group": "cream cheese",
+    "brand": "Philadelphia",
+    "size_value": 227,
+    "size_unit": "g"
+   }
+  },
+  {
+   "department": "FROZEN",
+   "code": "05577300092",
+   "raw_name": "MCCAIN FRIES JUL",
+   "qty": 2,
+   "unit": "each",
+   "unit_price": 6.29,
+   "line_total": 12.58,
+   "product": {
+    "name": "McCain julienne fries",
+    "group": "frozen fries",
+    "brand": "McCain"
+   }
+  },
+  {
+   "department": "FROZEN",
+   "code": "06222908934",
+   "raw_name": "KAUR PRALINES &",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 9.0,
+   "line_total": 9.0,
+   "product": {
+    "name": "Kaur pralines & cream ice cream",
+    "group": "ice cream",
+    "brand": "Kaur"
+   }
+  },
+  {
+   "department": "FROZEN",
+   "code": "06222908940",
+   "raw_name": "KAUR FRENCH VANI",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 9.0,
+   "line_total": 9.0,
+   "product": {
+    "name": "Kaur french vanilla ice cream",
+    "group": "ice cream",
+    "brand": "Kaur"
+   }
+  },
+  {
+   "department": "FROZEN",
+   "code": "87464300049",
+   "raw_name": "LASL EMPND SHEL",
+   "qty": 4,
+   "unit": "each",
+   "unit_price": 7.29,
+   "line_total": 29.16,
+   "product": {
+    "name": "La Salteña empanada shells",
+    "group": "empanada shells",
+    "brand": "La Salteña"
+   }
+  },
+  {
+   "department": "BULK FOOD",
+   "code": "06148300805",
+   "raw_name": "FM 60% CHOC ALMD",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 12.0,
+   "line_total": 12.0,
+   "product": {
+    "name": "Farmer's Market 60% dark chocolate almonds",
+    "group": "chocolate almonds",
+    "brand": "Farmer's Market"
+   }
+  },
+  {
+   "department": "PRODUCE",
+   "code": "06038300357",
+   "raw_name": "LETTUCE GREEN",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 4.99,
+   "line_total": 4.99,
+   "product": {
+    "name": "Green leaf lettuce",
+    "group": "lettuce"
+   }
+  },
+  {
+   "department": "PRODUCE",
+   "code": "06038305939",
+   "raw_name": "PC MUSHRMS CREM",
+   "qty": 2,
+   "unit": "each",
+   "unit_price": 2.49,
+   "line_total": 4.98,
+   "product": {
+    "name": "PC cremini mushrooms 227 g",
+    "group": "mushrooms",
+    "brand": "PC",
+    "size_value": 227,
+    "size_unit": "g"
+   }
+  },
+  {
+   "department": "PRODUCE",
+   "code": "06038307545",
+   "raw_name": "NNI CORN 7CT",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 5.0,
+   "line_total": 5.0,
+   "product": {
+    "name": "No Name corn 7 ct",
+    "group": "corn on the cob",
+    "brand": "No Name",
+    "size_value": 7,
+    "size_unit": "ct"
+   }
+  },
+  {
+   "department": "PRODUCE",
+   "code": "06148303280",
+   "raw_name": "FM MINI CUC",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 2.99,
+   "line_total": 2.99,
+   "product": {
+    "name": "Farmer's Market mini cucumbers",
+    "group": "mini cucumbers",
+    "brand": "Farmer's Market"
+   }
+  },
+  {
+   "department": "PRODUCE",
+   "code": "10387",
+   "raw_name": "CARROTS JUMBO",
+   "qty": 1.17,
+   "unit": "kg",
+   "unit_price": 3.95,
+   "line_total": 4.62,
+   "product": {
+    "name": "Jumbo carrots",
+    "group": "carrots",
+    "compare_unit": "kg"
+   }
+  },
+  {
+   "department": "PRODUCE",
+   "code": "4011",
+   "raw_name": "BANANA",
+   "qty": 0.57,
+   "unit": "kg",
+   "unit_price": 1.52,
+   "line_total": 0.87,
+   "product": {
+    "name": "Bananas",
+    "group": "bananas",
+    "compare_unit": "kg"
+   }
+  },
+  {
+   "department": "PRODUCE",
+   "code": "4034",
+   "raw_name": "MELONS HONEYDEW",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 3.99,
+   "line_total": 3.99,
+   "product": {
+    "name": "Honeydew melon",
+    "group": "honeydew melon"
+   }
+  },
+  {
+   "department": "PRODUCE",
+   "code": "4053",
+   "raw_name": "LEMON",
+   "qty": 3,
+   "unit": "each",
+   "unit_price": 0.99,
+   "line_total": 2.97,
+   "product": {
+    "name": "Lemon",
+    "group": "lemons"
+   }
+  },
+  {
+   "department": "PRODUCE",
+   "code": "4093",
+   "raw_name": "ONION SPANISH",
+   "qty": 1.32,
+   "unit": "kg",
+   "unit_price": 6.59,
+   "line_total": 8.7,
+   "product": {
+    "name": "Spanish onions",
+    "group": "onions",
+    "compare_unit": "kg"
+   }
+  },
+  {
+   "department": "PRODUCE",
+   "code": "4664",
+   "raw_name": "TOV GH RED",
+   "qty": 0.83,
+   "unit": "kg",
+   "unit_price": 6.59,
+   "line_total": 5.47,
+   "product": {
+    "name": "Red tomatoes on the vine",
+    "group": "tomatoes on the vine",
+    "compare_unit": "kg"
+   }
+  },
+  {
+   "department": "PRODUCE",
+   "code": "4727",
+   "raw_name": "PTO YLW FLESH",
+   "qty": 2.245,
+   "unit": "kg",
+   "unit_price": 5.93,
+   "line_total": 13.31,
+   "product": {
+    "name": "Yellow flesh potatoes",
+    "group": "yellow potatoes",
+    "compare_unit": "kg"
+   }
+  },
+  {
+   "department": "PRODUCE",
+   "code": "4759",
+   "raw_name": "SQUASH BUTTERNUT",
+   "qty": 1.305,
+   "unit": "kg",
+   "unit_price": 3.24,
+   "line_total": 4.23,
+   "product": {
+    "name": "Butternut squash",
+    "group": "butternut squash",
+    "compare_unit": "kg"
+   }
+  },
+  {
+   "department": "PRODUCE",
+   "code": "81204900440",
+   "raw_name": "RASPBERRIES 6OZ",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 1.97,
+   "line_total": 1.97,
+   "product": {
+    "name": "Raspberries 6 oz",
+    "group": "raspberries",
+    "size_value": 170,
+    "size_unit": "g"
+   }
+  },
+  {
+   "department": "PRODUCE",
+   "code": "87417800001",
+   "raw_name": "BROCCOLI CROWN",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 2.49,
+   "line_total": 2.49,
+   "product": {
+    "name": "Broccoli crown",
+    "group": "broccoli"
+   }
+  },
+  {
+   "department": "MEATS",
+   "code": "06038321109",
+   "raw_name": "PC TGTBU HG WING",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 14.0,
+   "line_total": 14.0,
+   "product": {
+    "name": "PC Blue Menu honey garlic chicken wings",
+    "group": "chicken wings",
+    "brand": "PC"
+   }
+  },
+  {
+   "department": "MEATS",
+   "code": "2052810",
+   "raw_name": "RIB FINGER MEAT",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 78.75,
+   "line_total": 78.75,
+   "product": {
+    "name": "Beef rib finger meat",
+    "group": "beef rib fingers"
+   }
+  },
+  {
+   "department": "MEATS",
+   "code": "2150960",
+   "raw_name": "FR MEAT COUNTER",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 6.53,
+   "line_total": 6.53
+  },
+  {
+   "department": "MEATS",
+   "code": "2150960",
+   "raw_name": "FR MEAT COUNTER",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 6.81,
+   "line_total": 6.81
+  },
+  {
+   "department": "MEATS",
+   "code": "2150960",
+   "raw_name": "FR MEAT COUNTER",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 7.55,
+   "line_total": 7.55
+  },
+  {
+   "department": "MEATS",
+   "code": "2150960",
+   "raw_name": "FR MEAT COUNTER",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 7.52,
+   "line_total": 7.52
+  },
+  {
+   "department": "MEATS",
+   "code": "2150970",
+   "raw_name": "FR MEAT COUNTER",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 3.94,
+   "line_total": 3.94
+  },
+  {
+   "department": "MEATS",
+   "code": "2150970",
+   "raw_name": "FR MEAT COUNTER",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 4.68,
+   "line_total": 4.68
+  },
+  {
+   "department": "MEATS",
+   "code": "2150970",
+   "raw_name": "FR MEAT COUNTER",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 3.67,
+   "line_total": 3.67
+  },
+  {
+   "department": "MEATS",
+   "code": "2150970",
+   "raw_name": "FR MEAT COUNTER",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 11.78,
+   "line_total": 11.78
+  },
+  {
+   "department": "MEATS",
+   "code": "2194030",
+   "raw_name": "CHICKEN LEG BA",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 5.57,
+   "line_total": 5.57,
+   "product": {
+    "name": "Chicken legs back attached",
+    "group": "chicken legs",
+    "compare_unit": "kg"
+   }
+  },
+  {
+   "department": "MEATS",
+   "code": "2194030",
+   "raw_name": "CHICKEN LEG BA",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 5.18,
+   "line_total": 5.18,
+   "product": {
+    "name": "Chicken legs back attached",
+    "group": "chicken legs",
+    "compare_unit": "kg"
+   }
+  },
+  {
+   "department": "MEATS",
+   "code": "2194030",
+   "raw_name": "CHICKEN LEG BA",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 5.37,
+   "line_total": 5.37,
+   "product": {
+    "name": "Chicken legs back attached",
+    "group": "chicken legs",
+    "compare_unit": "kg"
+   }
+  },
+  {
+   "department": "MEATS",
+   "code": "2194030",
+   "raw_name": "CHICKEN LEG BA",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 6.48,
+   "line_total": 6.48,
+   "product": {
+    "name": "Chicken legs back attached",
+    "group": "chicken legs",
+    "compare_unit": "kg"
+   }
+  },
+  {
+   "department": "SEAFOOD",
+   "code": "06176308546",
+   "raw_name": "HGLR PINK SALMON",
+   "qty": 2,
+   "unit": "each",
+   "unit_price": 10.99,
+   "line_total": 21.98,
+   "product": {
+    "name": "High Liner pink salmon fillets",
+    "group": "salmon fillets",
+    "brand": "High Liner"
+   }
+  },
+  {
+   "department": "BAKERY COMMERCIAL",
+   "code": "06340005949",
+   "raw_name": "BRIZLIO SAUSG",
+   "qty": 2,
+   "unit": "each",
+   "unit_price": 3.99,
+   "line_total": 7.98,
+   "product": {
+    "name": "Brizzolio sausage buns",
+    "group": "sausage buns"
+   }
+  },
+  {
+   "department": "DELI",
+   "code": "06008520808",
+   "raw_name": "MSTRO SALAMI CHB",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 9.49,
+   "line_total": 9.49,
+   "product": {
+    "name": "Maestro salami",
+    "group": "salami",
+    "brand": "Maestro"
+   }
+  },
+  {
+   "department": "DELI",
+   "code": "06038304638",
+   "raw_name": "MILD GUACAMOLE",
+   "qty": 1,
+   "unit": "each",
+   "unit_price": 4.5,
+   "line_total": 4.5,
+   "product": {
+    "name": "Mild guacamole",
+    "group": "guacamole"
+   }
+  },
+  {
+   "department": "PERSONAL CARE",
+   "code": "05780012929",
+   "raw_name": "LIFE MW ANTI MNT",
+   "qty": 2,
+   "unit": "each",
+   "unit_price": 4.0,
+   "line_total": 8.0,
+   "product": {
+    "name": "Life Brand antiseptic mouthwash mint",
+    "group": "mouthwash",
+    "brand": "Life Brand"
+   }
+  },
+  {
+   "department": "PERSONAL CARE",
+   "code": "06081503080",
+   "raw_name": "SNSD PRONAME",
+   "qty": 2,
+   "unit": "each",
+   "unit_price": 4.0,
+   "line_total": 8.0,
+   "product": {
+    "name": "Sensodyne Pronamel toothpaste",
+    "group": "toothpaste",
+    "brand": "Sensodyne"
+   }
+  }
+ ]
+}
