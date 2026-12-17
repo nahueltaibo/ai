@@ -33,4 +33,4 @@ def banner_key(text):
 
 
 def banner_name(key):
-    return BANNERS.get(key, {}).get("name", key)
+    return BANNERS.get(key, {}).get("name") or (key or "").replace("_", " ").title()

@@ -283,6 +283,7 @@ def make_plan(con, lines, today=None, day=None, payments=None, top=3):
                     "subtotal": round(sum(x["cost"] for x in by_store[sid]), 2),
                     "promo": disc.get(sid, (0, None))} for sid in combo],
         "promo_discount": round(sum(d[0] for d in disc.values()), 2),
+        "min_saving_per_extra_stop": hurdle,
         "alternatives": alternatives,
         "total_items": round(total, 2), "total_trip": round(trip, 2),
         "one_stop": {"store": smap[base_only[3][0]], "total": round(base_only[1] + base_only[2], 2)},
@@ -338,8 +339,11 @@ def to_markdown(p):
             out.append(f"Store-wide promos for {p['day']} save ${p['promo_discount']:.2f}; they're counted in the total. "
                        f"Items go to the store with the lowest shelf price, so a big promo could make another split slightly better.")
         if p.get("alternatives"):
+            best = p["total_items"] + p["total_trip"]
             out.append("Other options: " + "; ".join(
                 " + ".join(banner_name(st["banner"]) for st in a["stores"]) + f" ${a['total']:.2f}"
+                + (f" (saves under your ${p['min_saving_per_extra_stop']:g} minimum per extra stop)"
+                   if a["total"] < best else "")
                 for a in p["alternatives"]) + ".")
         if p.get("last_paid_total"):
             out.append(f"Items you have bought before cost ${p['last_paid_total']:.2f} at the prices you last paid; "
