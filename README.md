@@ -16,7 +16,7 @@ Every skill is its own plugin, so you install only the ones you want.
 
 | Skill | What it does | Works with |
 | --- | --- | --- |
-| `grocery-prices` | Tracks prices of your usual groceries and picks the cheapest store or split of stores | |
+| `grocery-savings` | Logs receipts, checks flyers and store sites, picks the cheapest store or split of stores, and emails deals on things you usually buy. Built for Canadian chains | |
 | `printable-cad` | Design rules for FDM 3D-printable parts written as build123d code | Third-party `b123d-modeling` and `dfam-check`, optional |
 | `plan-trip` | Plans and prices trips, cruises and daily price tracking with the [trip-builder](https://github.com/nahueltaibo/trip-builder) tool, then checks the top options site by site | `trip-routine` for nightly checks |
 | `trip-routine` | Nightly unattended trip-builder run: crawls tracked trips, fixes broken sources, publishes a report and lists what needs you | Needs `plan-trip` |
@@ -31,7 +31,7 @@ Pick a skill name from the tables above.
 - **Copilot CLI:** `copilot plugin marketplace add nahueltaibo/ai`, then `copilot plugin install <skill>@taibo-ai`
 - **Copilot in VS Code / any agent:** `gh skill install nahueltaibo/ai <skill> --scope user` (installs to `~/.copilot/skills`)
 
-No manual setup: the first time `pr-demo` runs, the agent checks its tools and installs them (a Python venv and a ~350 MB voice model). It only asks you before installing system software such as ffmpeg or Python. `grocery-prices` creates its data folder on first use and remembers it in `git config --global grocery-prices.data`. `plan-trip` and `trip-routine` work from a trip-builder checkout, remembered in `git config --global trip-builder.repo`, and clone it if there is none.
+No manual setup: the first time `pr-demo` runs, the agent checks its tools and installs them (a Python venv and a ~350 MB voice model). It only asks you before installing system software such as ffmpeg or Python. `grocery-savings` creates its database in `~/Grocery` on first use (`GROCERY_HOME` changes that). `plan-trip` and `trip-routine` work from a trip-builder checkout, remembered in `git config --global trip-builder.repo`, and clone it if there is none.
 
 ## License
 

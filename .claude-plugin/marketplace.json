@@ -33,9 +33,9 @@
       ]
     },
     {
-      "name": "grocery-prices",
-      "source": "./skills/grocery-prices",
-      "description": "Tracks what your usual groceries cost and picks the cheapest store, or split of stores, for this week's list.",
+      "name": "grocery-savings",
+      "source": "./skills/grocery-savings",
+      "description": "Logs grocery receipts, checks flyers and store sites, and picks the cheapest store or split for your list. Canadian chains.",
       "category": "productivity",
       "skills": [
         "."
