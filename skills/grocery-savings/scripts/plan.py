@@ -6,8 +6,9 @@ from datetime import date, datetime, timedelta
 
 import db
 from banners import BANNERS, banner_name
-from match import best_group
-from units import to_base
+from match import STORE_BRANDS, best_group
+from units import parse_size, to_base
+from web import _count
 
 _QTY = re.compile(r"^\s*(?:(\d+(?:\.\d+)?)\s*(kg|g|lb|lbs|l|ml)\b|(\d+)\s*x\b|x\s*(\d+)\b|(\d+)\s+)", re.I)
 
@@ -86,6 +87,31 @@ def trip_cost(con, store, base_id):
     return round(km * per_km + minutes / 60 * per_hour, 2)
 
 
+def admatch_ok(con, group_id, item_name):
+    """Ad-match needs the identical item: a brand you buy in this group, at a size you buy.
+
+    Unbranded groups (produce, meat) only need the flyer line not to be another chain's store brand.
+    """
+    text = f" {(item_name or '').lower()} "
+    if any(f" {b} " in text for b in STORE_BRANDS):
+        return False
+    prods = con.execute("SELECT brand, size_value, size_unit FROM products WHERE group_id=?", (group_id,)).fetchall()
+    brands = {(p["brand"] or "").strip().lower() for p in prods} - {""}
+    if brands and not any(f" {b} " in text or b in text for b in brands):
+        return False
+    flyer = {parse_size(item_name or "")}
+    n = _count(item_name)
+    if n:
+        flyer.add((float(n), "unit"))    # "24 x 355 mL" is also 24 cans
+    flyer.discard((None, None))
+    sizes = {to_base(p["size_value"], p["size_unit"]) for p in prods if p["size_value"]}
+    if sizes and not flyer and brands:
+        return False                     # a packaged item whose flyer size is unknown can't be shown identical
+    if flyer and sizes and not any(u == fu and v and abs(v - fv) / v < 0.05 for v, u in sizes for fv, fu in flyer):
+        return False
+    return True
+
+
 def candidates(con, group_id, stores, today):
     """Best known price option for this group at each store: {store_id: [options]}."""
     stale = db.setting(con, "stale_after_days", int) or 14
@@ -110,7 +136,8 @@ def candidates(con, group_id, stores, today):
             if mine:
                 opts.append(r)
             elif use_pm and r["source"] == "flipp" and BANNERS.get(s["banner"], {}).get("price_match") \
-                    and r["banner"] != s["banner"] and any(x["banner"] == r["banner"] for x in stores):
+                    and r["banner"] != s["banner"] and any(x["banner"] == r["banner"] for x in stores) \
+                    and admatch_ok(con, group_id, r["item_name"]):
                 opts.append({**r, "price_match": banner_name(r["banner"])})
         if latest_receipt:
             latest_receipt["receipt_date"] = latest_receipt["seen_at"][:10]
@@ -165,6 +192,18 @@ def cost_options(con, item, opts_by_store):
             best[sid] = min(scored, key=lambda x: x[0])
     basis = f"{need:g} {cu}" if cu in ("kg", "L") else None
     return best, basis
+
+
+def _alternatives(smap, costs, sid):
+    """Cheapest cost per other chain, so 'Next best' never names the chain the item is already bought at."""
+    out = {}
+    for s, v in costs.items():
+        b = smap[s]["banner"]
+        if b == smap[sid]["banner"]:
+            continue
+        name = banner_name(b)
+        out[name] = min(out.get(name, v[0]), v[0])
+    return out
 
 
 def make_plan(con, lines, today=None, day=None, payments=None, top=3):
@@ -233,6 +272,8 @@ def make_plan(con, lines, today=None, day=None, payments=None, top=3):
     results = []
     for k in range(1, min(max_stores, len(store_ids)) + 1):
         for combo in itertools.combinations(store_ids, k):
+            if len({smap[s]["banner"] for s in combo}) < k:
+                continue                 # two stores of one chain carry the same prices: one trip is enough
             total, trip, score, assign, disc = evaluate(combo)
             results.append((score, total, trip, combo, assign, disc))
     if not results:
@@ -273,8 +314,7 @@ def make_plan(con, lines, today=None, day=None, payments=None, top=3):
             continue
         cost, opt = it["costs"][sid]
         by_store[sid].append({"item": it["text"], "matched": it["group"], "cost": cost, "basis": it["basis"],
-                              "option": opt, "alternatives": {smap[s]["name"] or banner_name(smap[s]["banner"]): v[0]
-                                                              for s, v in it["costs"].items() if s != sid}})
+                              "option": opt, "alternatives": _alternatives(smap, it["costs"], sid)})
     return {
         "today": today,
         "day": day,

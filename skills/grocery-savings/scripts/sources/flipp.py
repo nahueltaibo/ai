@@ -46,12 +46,18 @@ def parse_item(it):
         price = price / n
     by_weight = False
     pkg_text = f"{post} {story}"
-    per_kg = per_kg_from_text(f"${price}{post}") if post.startswith("/") else None
-    if re.search(r"/\s*lb", post, re.I):
-        by_weight, per_kg = True, round(price / 0.45359237, 2)
-    elif re.search(r"/\s*kg", post, re.I):
-        by_weight, per_kg = True, price
-    elif per_kg is None:
+    per_kg = None
+    lead = re.match(r"^/?\s*(lbs?|kg|100\s*g)\b", post, re.I)   # the unit the price itself is in
+    if lead:
+        unit = lead.group(1).lower().replace(" ", "")
+        by_weight = True
+        per_kg = price if unit == "kg" else price * 10 if unit == "100g" else round(price / 0.45359237, 2)
+    elif re.search(r"/\s*(lb|kg)\b", post, re.I):
+        # "ea. $6.59/kg": the per-kg figure carries its own number; "/kg" alone means the price is per kg
+        by_weight = True
+        per_kg = per_kg_from_text(post) or (price if re.search(r"/\s*kg", post, re.I)
+                                            else round(price / 0.45359237, 2))
+    else:
         per_kg = per_kg_from_text(pkg_text)
     size_val, size_unit = parse_size(f"{name} {it.get('description') or ''} {story}")
     if by_weight:
@@ -78,6 +84,7 @@ def refresh(con, groups, postal_code, min_score=0.62, review_score=0.3, today=No
     for Claude to accept or reject (gs.py prices review). Lower: ignored.
     """
     from match import brand_allowed, group_score
+    from web import _adds_form
     import db
     global LOCALE
     LOCALE = f"en-{db.setting(con, 'country') or 'ca'}"
@@ -90,6 +97,7 @@ def refresh(con, groups, postal_code, min_score=0.62, review_score=0.3, today=No
         except Exception as e:
             errors.append(f"{g['name']}: {e}")
             continue
+        names = [g["name"]] + [p["name"] for p in con.execute("SELECT name FROM products WHERE group_id=?", (g["id"],))]
         rejected = {r[0] for r in con.execute(
             "SELECT item_name FROM prices WHERE source='flipp' AND group_id=? AND status='rejected'", (g["id"],))}
         con.execute("DELETE FROM prices WHERE source='flipp' AND group_id=? AND status != 'rejected'", (g["id"],))
@@ -103,6 +111,8 @@ def refresh(con, groups, postal_code, min_score=0.62, review_score=0.3, today=No
             if s < review_score or not brand_allowed(g.get("brand_rule"), None, it["name"]):
                 continue
             status = "ok" if s >= min_score else "pending"
+            if status == "ok" and _adds_form(names, it["name"]):
+                status = "pending"       # "mini cans", "frozen", "juice": another format of the item
             if g.get("compare_unit") and it["compare_unit"] and it["compare_unit"] != g["compare_unit"]:
                 continue
             con.execute(

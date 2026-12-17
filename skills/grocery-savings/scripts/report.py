@@ -9,6 +9,7 @@ from datetime import date, datetime, timedelta
 import db
 from banners import BANNERS, banner_name
 from match import score
+from plan import nearby_stores
 from units import parse_size, to_base
 from web import _count
 
@@ -44,6 +45,12 @@ def _same_format(ln, o):
     return score(f"{ln['brand'] or ''} {ln['pname']}", o["item_name"] or "") >= 0.6
 
 
+def nearby_banners(con):
+    """Chains you could shop at: a known store within reach, else the `chains` setting."""
+    out = {s["banner"] for s in nearby_stores(con) if s["km_from_home"] is not None}
+    return out or {c.strip() for c in (db.setting(con, "chains") or "").split(",") if c.strip()}
+
+
 def _receipt(con, which):
     if which in (None, "latest"):
         return con.execute("SELECT * FROM receipts ORDER BY date DESC, id DESC LIMIT 1").fetchone()
@@ -59,6 +66,7 @@ def compare(con, which="latest", today=None):
     cutoff = (datetime.fromisoformat(today) - timedelta(days=stale)).date().isoformat()
     store = con.execute("SELECT * FROM stores WHERE id=?", (r["store_id"],)).fetchone()
     can_match = BANNERS.get(store["banner"], {}).get("price_match")
+    nearby = nearby_banners(con)
     rows, no_data, cheapest_here = [], [], []
     lines = con.execute(
         "SELECT l.*, p.name pname, p.brand, p.size_value, p.size_unit, p.group_id, g.name gname "
@@ -83,6 +91,8 @@ def compare(con, which="latest", today=None):
             (ln["group_id"], store["banner"], today, cutoff)).fetchall()
         best = None
         for o in opts:
+            if o["banner"] not in nearby:
+                continue
             similar = "similar" in (o["note"] or "")
             if paid_unit and o["unit_price"] and o["compare_unit"] == cu and cu in ("kg", "L", "unit") \
                     and _same_format(ln, o):
@@ -139,4 +149,6 @@ def to_markdown(c):
     if c["no_other_price"]:
         out.append(f"No price elsewhere yet for {len(c['no_other_price'])} items: "
                    + ", ".join(c["no_other_price"][:12]) + ("..." if len(c["no_other_price"]) > 12 else ""))
+        if c["items_compared"] == 0:
+            out.append("Next: `gs.py prices refresh` searches this week's flyers for them.")
     return "\n".join(out)

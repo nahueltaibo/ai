@@ -39,6 +39,9 @@ def cmd_settings_set(con, a):
     if a.key == "home_address":  # re-geocode next time
         db.set_setting(con, "home_lat", "")
         db.set_setting(con, "home_lon", "")
+        typed = stores.postal_in(a.value)
+        if typed:                    # the geocoder may return a neighbouring postal code
+            db.set_setting(con, "postal_code", typed)
     print(f"{a.key} = {a.value}")
 
 
@@ -102,7 +105,11 @@ def cmd_aliases(con, a):
 
 
 def cmd_stores_find(con, a):
-    found = stores.find(con, near=a.near)
+    try:
+        found = stores.find(con, near=a.near)
+    except (OSError, ValueError) as e:      # URLError, HTTPError and timeouts are OSErrors
+        raise SystemExit(f"Store search failed ({e}). OpenStreetMap is often busy: try again in a few minutes, "
+                         "or add stores by hand: gs.py stores add <banner> --address \"<address>\"")
     print(f"{len(found)} stores found ({a.near}):")
     for s in found:
         print(f"  [{s['id']}] {s['banner_name']:26} {s['km_from_home'] if s['km_from_home'] is not None else '?':>5} km  "
@@ -125,10 +132,17 @@ def cmd_stores_add(con, a):
             lat, lon, _ = stores.geocode(a.address, db.setting(con, "country") or "ca")
         except Exception as e:
             print(f"(could not geocode: {e})")
-    cur = con.execute("INSERT INTO stores(banner, name, address, lat, lon, source) VALUES (?,?,?,?,?, 'manual')",
-                      (banner, a.name or banner_name(banner), a.address, lat, lon))
+    km = None
+    if lat is not None and db.setting(con, "home_address"):
+        try:
+            home = stores.ensure_home(con)
+            km = round(stores.haversine_km(home[0], home[1], lat, lon), 2)
+        except Exception as e:
+            print(f"(could not locate home: {e})")
+    cur = con.execute("INSERT INTO stores(banner, name, address, lat, lon, km_from_home, source) "
+                      "VALUES (?,?,?,?,?,?, 'manual')", (banner, a.name or banner_name(banner), a.address, lat, lon, km))
     con.commit()
-    print(f"added store {cur.lastrowid}")
+    print(f"added store {cur.lastrowid}" + (f", {km:.1f} km from home" if km is not None else ""))
 
 
 def _groups_to_refresh(con, a, extra_names=()):
@@ -160,6 +174,9 @@ def _postal(con):
 
 
 def cmd_prices_refresh(con, a):
+    min_receipts = db.setting(con, "usual_min_receipts", int) or 2
+    if not a.all and not a.items and con.execute("SELECT COUNT(*) FROM receipts").fetchone()[0] < min_receipts:
+        a.all = True                 # nothing is bought twice yet: search everything from the first receipts
     groups = _groups_to_refresh(con, a, a.items or [])
     print(f"Searching flyers for {len(groups)} items near {_postal(con)} ...")
     res = flipp.refresh(con, groups, _postal(con))
@@ -545,7 +562,7 @@ def main():
     x.add_argument("--json", action="store_true"); x.add_argument("--today")
     x.add_argument("--day", help="mon..sun, for day-specific promos (default: today)")
     x.add_argument("--pay", help="payment methods you'll use, comma-separated (default: payment_methods setting)")
-    x.add_argument("--top", type=int, default=3, help="plans to show: the best plus other options")
+    x.add_argument("--top", type=int, default=1, help="plans to show: the best plus other options")
     x.set_defaults(f=cmd_plan)
 
     pr = sub.add_parser("promos", help="store-wide deals, e.g. 10%% off Wednesdays with a card").add_subparsers(

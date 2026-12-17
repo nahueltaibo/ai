@@ -27,12 +27,13 @@ them. Check the store's promotions page when refreshing prices.
 ## Stores
 
 `gs.py stores find --near both` (or `home` / `stores`) searches OpenStreetMap for the chains in the
-`chains` setting. `gs.py stores list` shows ids and distances. Add one OSM missed with
+`chains` setting. It retries when the server is busy; if it still fails, try later or add stores by hand. `gs.py stores list` shows ids and distances. Add one OSM missed with
 `gs.py stores add <banner> --address "<address>"`. Refresh monthly.
 
 ## Flyers
 
-`gs.py prices refresh` searches this week's flyers (Flipp, by postal code) for items bought 2+ times;
+`gs.py prices refresh` searches this week's flyers (Flipp, by postal code) for items bought 2+ times
+(every item until there are `usual_min_receipts` receipts);
 `gs.py prices refresh "<item>" ...` for specific items; `--all` for every group. Then
 `gs.py prices review` lists unclear matches: `gs.py prices accept <id> ...` / `reject <id> ...`
 (rejections are remembered). If a group keeps catching the wrong food:

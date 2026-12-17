@@ -58,7 +58,7 @@ def excluded(query, candidate, extra_exclude=None):
         return True
     for head, mods in TRAPS.items():
         if head in q and head in c:
-            if any(m in c and m not in q for m in mods):
+            if any(m in c and not any(m.startswith(w) or w.startswith(m) for w in q) for m in mods):
                 return True
     return False
 
@@ -81,14 +81,47 @@ def score(query, candidate):
     return round(0.8 * coverage + 0.2 * order, 3)
 
 
+# Trailing words that describe a product without naming what it is ("Coca-Cola Zero Sugar").
+TAIL_SKIP = {"sugar", "original", "classic", "regular", "pack", "packs", "bag", "bags", "box", "bottle",
+             "bottles", "family", "size", "large", "small", "mini", "count", "jar", "tub", "can", "cans",
+             "cheese",   # "Old Cheddar Cheese" is cheddar
+             "cubes", "halves", "tubs", "pieces", "pcs", "pk", "ea", "kg", "lb", "lbs"}
+
+
+def _heads(candidate):
+    """Head noun of each 'X or Y' alternative: the last word that names the food."""
+    heads = []
+    candidate = re.split(r"\bproduct of\b", candidate or "", flags=re.I)[0]
+    for part in re.split(r"\bor\b", candidate, flags=re.I):
+        words = [w for w in norm(part).split() if not w.isdigit()]
+        while len(words) > 1 and words[-1] in TAIL_SKIP:
+            words.pop()
+        if words:
+            heads.append(words[-1])
+    return heads
+
+
+def _word_match(a, b):
+    return a == b or (len(a) >= 4 and len(b) >= 4 and (a.startswith(b) or b.startswith(a))) or _ratio(a, b) >= 0.85
+
+
 def group_score(con, group, candidate):
-    """Best score of a candidate name against a group's name, search words and known products."""
+    """Best score of a candidate name against a group's name, search words and known products.
+
+    A flyer line whose head noun is not one of the item's words is another food that mentions it
+    ("milk rusk" for milk), so its score drops below the auto-accept threshold.
+    """
     names = [group["name"]] + ([group["search"]] if group.get("search") else [])
     names += [f"{p['brand'] or ''} {p['name']}" for p in
               con.execute("SELECT brand, name FROM products WHERE group_id=?", (group["id"],))]
     if any(excluded(n, candidate, group.get("exclude")) for n in names[:1]):
         return 0.0
-    return max(score(n, candidate) for n in names)
+    best = max(score(n, candidate) for n in names)
+    words = {w for n in names for w in norm(n).split()}
+    heads = _heads(candidate)
+    if heads and not any(_word_match(h, w) for h in heads for w in words):
+        best = round(best * 0.6, 3)
+    return best
 
 
 def brand_allowed(rule, brand, name=""):

@@ -3,6 +3,7 @@ import hashlib
 import json
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -12,7 +13,7 @@ UA = "grocery-savings-skill/0.1 (personal, low-volume)"
 _last = {}
 
 
-def get_json(url, params=None, *, data=None, min_interval=1.0, cache_hours=12, headers=None):
+def get_json(url, params=None, *, data=None, min_interval=1.0, cache_hours=12, headers=None, retries=2, backoff=5):
     if params:
         url = url + ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
     cache_dir = db.home_dir() / "cache"
@@ -27,8 +28,19 @@ def get_json(url, params=None, *, data=None, min_interval=1.0, cache_hours=12, h
         time.sleep(wait)
     req = urllib.request.Request(url, data=data.encode() if data else None,
                                  headers={"User-Agent": UA, "Accept": "application/json", **(headers or {})})
-    with urllib.request.urlopen(req, timeout=40) as resp:
-        body = resp.read().decode("utf-8")
+    body = None
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=40) as resp:
+                body = resp.read().decode("utf-8")
+            break
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or attempt == retries:
+                raise
+        except (urllib.error.URLError, TimeoutError):
+            if attempt == retries:
+                raise
+        time.sleep(backoff * 2 ** attempt)   # busy public servers ask for exponential backoff
     _last[host] = time.time()
     out = json.loads(body)
     if cache_hours:

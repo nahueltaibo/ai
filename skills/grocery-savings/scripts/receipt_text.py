@@ -22,7 +22,8 @@ ITEM = re.compile(r"^\s*(?:\((\d+)\)\s*)?(\d{4,14})\s+(.+?)\s*(?:\s(" + MONEY + 
 TAX_FLAG = re.compile(r"\s+(H?MRJ|H?RJ|H?MR|[HGPT]{1,2}|Q)$")
 MULTI = re.compile(r"^\s*(\d+)\s*@\s*(?:(\d+)\s*/\s*)?\$?(\d+\.\d\d)(?:\s*ea\.?)?\s+(" + MONEY + r")\s*$", re.I)
 WEIGHED = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*(kg|lb)\s*@\s*\$?(\d+\.\d\d)\s*/\s*(?:kg|lb)\s+(" + MONEY + r")\s*$", re.I)
-DISCOUNT = re.compile(r"^\s*([A-Za-z][A-Za-z .'/&]+?)\s+(-\$?\d+\.\d\d|\$?\d+\.\d\d-)\s*$")
+# "Member Pricing -0.25"  |  "ARCP: ($15.80) -3.16" (original price in brackets)
+DISCOUNT = re.compile(r"^\s*([A-Za-z][A-Za-z .'/&]+?):?\s+(?:\(\$?\d+\.\d\d\)\s+)?(-\$?\d+\.\d\d|\$?\d+\.\d\d-)\s*$")
 POINTS = re.compile(r"(\d[\d,]*)\s*pts\b", re.I)
 SUBTOTAL = re.compile(r"^\s*SUB\s*-?\s*TOTAL\s+\$?(\d+\.\d\d)", re.I)
 TAX = re.compile(r"^\s*(?:[A-Z]\s*=\s*)?(?:HST|GST|PST|QST|TAX)\b.*?\$?(\d+\.\d\d)\s*$", re.I)
@@ -33,7 +34,7 @@ DATE_MDY = re.compile(r"\b(\d{2})/(\d{2})/(20\d{2})\b")                 # Walmar
 # Lines that are not items and carry nothing we need.
 IGNORE = re.compile(r"\b(VISA|MASTERCARD|DEBIT|INTERAC|AMEX|CARD|AUTH|REF|APPROVED|CHANGE|CASH|"
                     r"TRANS|ACCOUNT|ACCT|THANK|SIGNATURE|CUSTOMER COPY|ITEMS?\s+SOLD|BALANCE|"
-                    r"STORE|TEL|PHONE|HST\s*#|GST\s*#|REG|CASHIER|DateTime|www\.)", re.I)
+                    r"STORE|TEL|PHONE|HST\s*#|GST\s*#|REG|CASHIER|DateTime|www\.|TOTAL SAVINGS)", re.I)
 NON_COMPARABLE = re.compile(r"(DEPOSIT|DEP\b|ENVIRO|BAG|ECO FEE|MEAT COUNTER|DELI COUNTER|BAKERY COUNTER)", re.I)
 
 
@@ -234,6 +235,8 @@ def fill(con, r, known_paths=None, products=None):
                 or known.get(("name", ln.get("raw_name")))
             if p:
                 ln["product"] = dict(p)
+            elif ln.get("code") and any(n.startswith(f"{ln['code']} ") for n in need):
+                continue             # same product again (two packs of chicken): describe it once
             else:
                 price = ln.get("unit_price")
                 need.append(f"{ln.get('code') or i} {ln.get('raw_name')} "

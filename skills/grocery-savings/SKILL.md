@@ -66,7 +66,7 @@ no price data, and prices older than two weeks. Never invent a price.
 
 - `--day wed` picks which day-specific store promos apply (default: today).
 - `--pay pc-mastercard,scene-visa` says which cards they'll carry (default: `payment_methods` setting).
-- `--top 3` lists the best plan plus other options.
+- `--top 3` lists the best plan plus other options (default: the best plan only).
 
 Store-wide promos (`gs.py promos add <banner> "<description>" --pct 10 [--days wed] [--payment <card>]
 [--cap 20] [--until YYYY-MM-DD]`) are counted per store. Items still go to the lowest shelf price, so
@@ -86,4 +86,4 @@ file and import it there in one command:
 - Loyalty: PC Optimum $1 per 1,000 points (Loblaw banners, Shoppers); Scene+ at Sobeys/FreshCo;
   moi at Metro/Food Basics.
 - After editing scripts run `tests/test_offline.py`, `test_deals.py`, `test_web.py`, `test_fast.py`,
-  `test_promos.py`.
+  `test_promos.py`, `test_e2e_fixes.py`.

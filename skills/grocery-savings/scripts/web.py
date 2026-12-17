@@ -135,7 +135,7 @@ def _known(con, gid):
 
 # Words that make a different product form; a "similar" match may not add them.
 FORMS = {"frozen", "dried", "canned", "juice", "puree", "powder", "sauce", "flavour", "flavoured", "flavored",
-         "chips", "dip", "spread", "syrup", "bar", "bars", "mix", "baby", "organic"}
+         "chips", "dip", "spread", "syrup", "bar", "bars", "mix", "baby", "organic", "mini"}
 _COUNT = re.compile(r"\b(\d+)\s*(?:-\s*)?(?:pack|pk|ct|count|cans|bottles)\b", re.I)
 
 

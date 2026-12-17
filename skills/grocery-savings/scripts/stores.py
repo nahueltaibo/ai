@@ -1,5 +1,6 @@
 """Find grocery stores near home or near the stores you already use (OpenStreetMap)."""
 import math
+import re
 
 import db
 from banners import banner_key, banner_name
@@ -25,6 +26,12 @@ def geocode(address, country="ca"):
     r = res[0]
     postal = (r.get("address") or {}).get("postcode", "")
     return float(r["lat"]), float(r["lon"]), postal.replace(" ", "").upper()
+
+
+def postal_in(address):
+    """Canadian postal code typed in an address ('... ON M9V 2W4' -> 'M9V2W4'), else None."""
+    m = re.search(r"\b([A-Z]\d[A-Z])\s?(\d[A-Z]\d)\b", (address or "").upper())
+    return m.group(1) + m.group(2) if m else None
 
 
 def overpass_supermarkets(lat, lon, radius_km):
@@ -60,6 +67,7 @@ def ensure_home(con):
     lat, lon, postal = geocode(addr, db.setting(con, "country") or "ca")
     db.set_setting(con, "home_lat", lat)
     db.set_setting(con, "home_lon", lon)
+    postal = postal_in(addr) or postal
     if postal and not db.setting(con, "postal_code"):
         db.set_setting(con, "postal_code", postal)
     return lat, lon
