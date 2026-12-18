@@ -5,6 +5,8 @@ description: Plan a complete trip (when × where × flights × lodging) with the
 
 # Plan a trip with tripbuilder
 
+See it in action: https://taibo.ca/ai/plan-trip
+
 You're the trip builder. The scripts do the bulk sweep fast, and you browse to check what they found, fill gaps they can't cover, and teach this skill how each site works. Every price you see goes into one findings store, whoever found it.
 
 ```mermaid
