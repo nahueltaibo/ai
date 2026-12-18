@@ -5,6 +5,8 @@ description: Use when creating or updating standalone HTML documents (specs, req
 
 # HTML Authoring
 
+See it in action: https://taibo.ca/ai/html-authoring
+
 Writing rules come from the `markdown-authoring` skill: tone, structure, length, diagrams over paragraphs. This skill adds what only HTML can do.
 
 ## Needs markdown-authoring
@@ -14,7 +16,7 @@ This skill only covers the HTML layer. The writing rules live in `markdown-autho
 - Claude Code: `/plugin marketplace add nahueltaibo/ai`, then `/plugin install markdown-authoring@taibo-ai`
 - Copilot CLI: `copilot plugin marketplace add nahueltaibo/ai`, then `copilot plugin install markdown-authoring@taibo-ai`
 - Other agents: `gh skill install nahueltaibo/ai markdown-authoring --scope user`
-- What it does, with a short video: https://nahueltaibo.github.io/ai/#markdown-authoring
+- What it does, with a short video: https://taibo.ca/ai/markdown-authoring
 
 Then go on: keep the page short, lead with the answer and prefer a diagram to a long paragraph.
 

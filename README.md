@@ -1,6 +1,6 @@
 # ai
 
-Shared agent plugins, published as the `taibo-ai` marketplace. See each skill in action, with a short narrated video, at **[nahueltaibo.github.io/ai](https://nahueltaibo.github.io/ai/)**.
+Shared agent plugins, published as the `taibo-ai` marketplace. See each skill in action, with a short narrated video, at **[taibo.ca/ai](https://taibo.ca/ai)**.
 
 Every skill is its own plugin, so you install only the ones you want.
 
@@ -8,18 +8,18 @@ Every skill is its own plugin, so you install only the ones you want.
 
 | Skill | What it does | Works with |
 | --- | --- | --- |
-| `pr-demo` | Records a short narrated demo video while testing a PR and links it in the PR body | |
-| `markdown-authoring` | Tone, structure and diagram rules for `.md` files | `html-authoring` for HTML docs |
-| `html-authoring` | The same rules for standalone `.html` docs, with zoomable Mermaid diagrams | Needs `markdown-authoring` |
+| [`pr-demo`](https://taibo.ca/ai/pr-demo) | Records a short narrated demo video while testing a PR and links it in the PR body | |
+| [`markdown-authoring`](https://taibo.ca/ai/markdown-authoring) | Tone, structure and diagram rules for `.md` files | `html-authoring` for HTML docs |
+| [`html-authoring`](https://taibo.ca/ai/html-authoring) | The same rules for standalone `.html` docs, with zoomable Mermaid diagrams | Needs `markdown-authoring` |
 
 ## At home
 
 | Skill | What it does | Works with |
 | --- | --- | --- |
-| `grocery-savings` | Logs receipts, checks flyers and store sites, picks the cheapest store or split of stores, and emails deals on things you usually buy. Built for Canadian chains | |
-| `printable-cad` | Design rules for FDM 3D-printable parts written as build123d code | Third-party `b123d-modeling` and `dfam-check`, optional |
-| `plan-trip` | Plans and prices trips, cruises and daily price tracking with the [trip-builder](https://github.com/nahueltaibo/trip-builder) tool, then checks the top options site by site | `trip-routine` for nightly checks |
-| `trip-routine` | Nightly unattended trip-builder run: crawls tracked trips, fixes broken sources, publishes a report and lists what needs you | Needs `plan-trip` |
+| [`grocery-savings`](https://taibo.ca/ai/grocery-savings) | Logs receipts, checks flyers and store sites, picks the cheapest store or split of stores, and emails deals on things you usually buy. Built for Canadian chains | |
+| [`printable-cad`](https://taibo.ca/ai/printable-cad) | Design rules for FDM 3D-printable parts written as build123d code | Third-party `b123d-modeling` and `dfam-check`, optional |
+| [`plan-trip`](https://taibo.ca/ai/plan-trip) | Plans and prices trips, cruises and daily price tracking with the [trip-builder](https://github.com/nahueltaibo/trip-builder) tool, then checks the top options site by site | `trip-routine` for nightly checks |
+| [`trip-routine`](https://taibo.ca/ai/trip-routine) | Nightly unattended trip-builder run: crawls tracked trips, fixes broken sources, publishes a report and lists what needs you | Needs `plan-trip` |
 
 When a skill needs or works better with another one that you don't have, it tells you why and how to install it.
 

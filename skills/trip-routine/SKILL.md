@@ -5,6 +5,8 @@ description: Nightly unattended run of the trip builder. Crawls every scheduled 
 
 # Trip routine
 
+See it in action: https://taibo.ca/ai/trip-routine
+
 You run every night with nobody watching. Never ask questions. When something's ambiguous, pick the safest option and write it under "notes" in the routine JSON.
 
 You drive the `plan-trip` skill: its scripts, site references and troubleshooting steps all apply. This file adds the unattended loop on top.
@@ -16,7 +18,7 @@ The crawl scripts, site references and the fix-a-failed-read steps are all in `p
 - Claude Code: `/plugin marketplace add nahueltaibo/ai`, then `/plugin install plan-trip@taibo-ai`
 - Copilot CLI: `copilot plugin install plan-trip@taibo-ai`
 - Other agents: `gh skill install nahueltaibo/ai plan-trip --scope user`
-- More: https://nahueltaibo.github.io/ai/#plan-trip
+- More: https://taibo.ca/ai/plan-trip
 
 If the clone fails too, publish a report that says the run couldn't start and why.
 

@@ -1,6 +1,6 @@
 # Skill videos
 
-The narrated videos on the [site](https://nahueltaibo.github.io/ai/). Each folder holds one skill's `slides.html` (one `<section class="slide">` per scene, 1920×1080), its `storyboard.json` with the lines Kokoro reads, and sometimes a `clips.cjs` that records a browser clip or stills with Playwright.
+The narrated videos on each skill's page at [taibo.ca/ai](https://taibo.ca/ai). Each folder holds one skill's `slides.html` (one `<section class="slide">` per scene, 1920×1080), its `storyboard.json` with the lines Kokoro reads, and sometimes a `clips.cjs` that records a browser clip or stills with Playwright.
 
 ```bash
 bash demos/build.sh                  # every skill
@@ -11,7 +11,9 @@ It renders the slides, runs the clips, then hands the storyboard to the `pr-demo
 
 ## Publishing
 
-Videos stay out of git. The Pages workflow runs `build.sh` on every deploy and copies `demos/out/` into `site/media/`, so a change here goes live when it lands on `main`. To preview locally, copy `demos/out/*` into `site/media/` and serve `site/` with `python -m http.server`.
+Videos stay out of git. The Pages workflow runs `build.sh` on every deploy and publishes `demos/out/` at `https://nahueltaibo.github.io/ai/media/`, so a change here goes live when it lands on `main`. taibo.ca plays the videos from there.
+
+A new skill also needs a page: add `content/skills/<skill>.md` in [nahueltaibo/taibo](https://github.com/nahueltaibo/taibo). The GitHub README needs its video uploaded once to get a `user-attachments` URL that plays inline (for example `gh pr edit <n> --attach <skill>.mp4`).
 
 ## Notes
 

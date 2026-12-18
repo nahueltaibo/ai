@@ -1,6 +1,7 @@
 name: Pages
 
-# Builds the skill videos from demos/ and publishes site/ to GitHub Pages.
+# Builds the skill videos from demos/ and publishes them to GitHub Pages under media/.
+# taibo.ca/ai and the skill READMEs play them from there; site/index.html redirects to taibo.ca/ai.
 # The videos are rebuilt here on every deploy, so nothing binary lives in git.
 on:
   push:

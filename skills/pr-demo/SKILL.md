@@ -5,6 +5,8 @@ description: Use when opening or updating a pull request that changes anything a
 
 # PR demo video
 
+See it in action: https://taibo.ca/ai/pr-demo
+
 Every PR that changes something visible gets a short narrated video (30 to 90 s) linked near the top of its body. Make it while you test. Skip it only for changes with nothing to show (pure refactors, CI, docs) and say so in the PR.
 
 ## Tool

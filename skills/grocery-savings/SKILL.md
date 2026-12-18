@@ -5,6 +5,8 @@ description: Use when the user shares grocery receipt photos ("tickets"), asks w
 
 # Grocery savings
 
+See it in action: https://taibo.ca/ai/grocery-savings
+
 Learn what the user buys from their receipts, collect competing prices (flyers + store websites),
 and say where things are cheaper. Scripts do the parsing, matching, comparing and formatting:
 your job is reading photos, describing new products, and running the browser. Keep chat short.
