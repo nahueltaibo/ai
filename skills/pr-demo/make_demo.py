@@ -11,6 +11,7 @@ and publish.sh for linking the result in the PR.
 from __future__ import annotations
 
 import argparse
+import base64
 import html
 import json
 import os
@@ -22,7 +23,12 @@ import urllib.request
 from pathlib import Path
 
 W, H = 1920, 1080
-BG = "#101114"
+STRIP = 72  # logo bar under every scene, so the logo never covers the recording
+BRAND_DIR = Path(__file__).resolve().parent / "brand"
+# taibo.ca theme, from src/styles/tokens.css in nahueltaibo/taibo.
+BG, BORDER, BORDER_STRONG = "#08090a", "#1f2023", "#23252a"
+TEXT, TEXT_SOFT, TEXT_MUTED, ACCENT = "#f7f8f8", "#b4b8bf", "#8a8f98", "#f5a020"
+SITE = "taibo.ca"
 MODEL_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 MODEL_FILES = ("kokoro-v1.0.onnx", "voices-v1.0.bin")
 GAP = 0.6  # seconds of quiet after each line
@@ -54,31 +60,61 @@ def duration(path: Path) -> float:
     return float(out.strip())
 
 
-def font(size: int, bold: bool = False):
+def font(name: str, size: int, text: str = ""):
+    """A brand font, or a system one when the text has characters the Latin files lack."""
     from PIL import ImageFont
-    names = (["Inter-Bold.otf", "DejaVuSans-Bold.ttf", "arialbd.ttf"] if bold
-             else ["Inter-Regular.otf", "DejaVuSans.ttf", "arial.ttf"])
-    for n in names:
+    f = ImageFont.truetype(str(BRAND_DIR / name), size)
+    missing = bytes(f.getmask("\U0010ffff"))
+    if all(c.isspace() or bytes(f.getmask(c)) != missing for c in text):
+        return f
+    for n in ("DejaVuSans-Bold.ttf", "segoeuib.ttf", "arialbd.ttf", "Arial Unicode.ttf"):
         try:
             return ImageFont.truetype(n, size)
         except OSError:
             pass
-        for root in ("/usr/share/fonts", "C:/Windows/Fonts"):
-            for p in Path(root).rglob(n) if Path(root).exists() else []:
-                return ImageFont.truetype(str(p), size)
-    return ImageFont.load_default(size)
+    return f
 
 
-def title_card(path: Path, title: str, subtitle: str) -> None:
+def paste_logo(img, name: str, x: int, y: int, height: int) -> None:
+    from PIL import Image
+    logo = Image.open(BRAND_DIR / name).convert("RGBA")
+    logo = logo.resize((round(logo.width * height / logo.height), height), Image.LANCZOS)
+    img.paste(logo, (x, y), logo)
+
+
+def title_card(path: Path, title: str, subtitle: str, brand: bool) -> None:
     from PIL import Image, ImageDraw
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, 24, H], fill="#f2a93b")
-    y = 380
-    for line in wrap(d, title, font(84, True), W - 320):
-        d.text((160, y), line, font=font(84, True), fill="#ffffff")
-        y += 104
-    d.text((160, y + 30), subtitle, font=font(40), fill="#a9adb8")
+    for x in range(24, W, 48):
+        for y in range(24, H, 48):
+            d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=BORDER_STRONG)
+    if brand:
+        paste_logo(img, "logo-lockup.png", 148, 108, 136)
+        d.text((160, H - 160), SITE, font=font("JetBrainsMono-500.ttf", 38), fill=TEXT_SOFT)
+    size = 104 if len(title) <= 32 else 84
+    f = font("Inter-700.ttf", size, title)
+    lines, step = wrap(d, title, f, W - 320), round(size * 1.12)
+    sub_font = font("JetBrainsMono-500.ttf", 34, subtitle)
+    subs = wrap(d, subtitle, sub_font, W - 320)
+    y = (H - step * len(lines) - 50 * len(subs) - 30) // 2 + 20
+    for line in lines:
+        d.text((160, y), line, font=f, fill=TEXT)
+        y += step
+    y += 30
+    for line in subs:
+        d.text((160, y), line, font=sub_font, fill=TEXT_MUTED)
+        y += 50
+    img.save(path)
+
+
+def brand_strip(path: Path) -> None:
+    from PIL import Image, ImageDraw
+    img = Image.new("RGB", (W, STRIP), BG)
+    d = ImageDraw.Draw(img)
+    d.line([0, 0, W, 0], fill=BORDER, width=2)
+    paste_logo(img, "logo-mark.png", 28, 10, 54)
+    d.text((W - 36, STRIP // 2 + 1), SITE, font=font("JetBrainsMono-500.ttf", 24), fill=TEXT_SOFT, anchor="rm")
     img.save(path)
 
 
@@ -127,14 +163,16 @@ def main() -> None:
     kokoro = Kokoro(str(md / MODEL_FILES[0]), str(md / MODEL_FILES[1]))
 
     work = Path(tempfile.mkdtemp(prefix="demo-"))
+    brand = sb.get("brand", True)
+    strip = work / "strip.png"
+    if brand:
+        brand_strip(strip)
     scenes = list(sb["scenes"])
     if sb.get("title"):
         card = work / "title.png"
-        title_card(card, sb["title"], sb.get("subtitle", ""))
-        scenes.insert(0, {"image": str(card), "say": sb.get("intro", sb["title"])})
+        title_card(card, sb["title"], sb.get("subtitle", ""), brand)
+        scenes.insert(0, {"image": str(card), "full": True, "say": sb.get("intro", sb["title"])})
 
-    fit = (f"scale={W}:{H}:force_original_aspect_ratio=decrease,"
-           f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color={BG},setsar=1,fps=30,format=yuv420p")
     parts, cues, t = [], [], 0.0
     for i, sc in enumerate(scenes):
         wav = work / f"{i:02d}.wav"
@@ -155,18 +193,26 @@ def main() -> None:
         if sc.get("clip"):
             length = max(length, min(duration(src), float(sc.get("max_seconds", 60))))
             vin = ["-i", str(src)]
-            vf = f"{fit},tpad=stop_mode=clone:stop_duration={length}"
         else:
             vin = ["-loop", "1", "-framerate", "30", "-i", str(src)]
-            vf = fit
+        bar = brand and not sc.get("full")
+        room = H - STRIP if bar else H
+        vf = (f"scale={W}:{room}:force_original_aspect_ratio=decrease,"
+              f"pad={W}:{H}:(ow-iw)/2:({room}-ih)/2:color={BG},setsar=1,fps=30")
+        if sc.get("clip"):
+            vf += f",tpad=stop_mode=clone:stop_duration={length}"
         part = work / f"{i:02d}.mp4"
         ain, af = ["-i", str(wav)], "[1:a]aresample=48000,apad[a]"
         if sound:
             ain += ["-i", str(sound)]
             af = ("[1:a]aresample=48000,aformat=channel_layouts=mono,apad=pad_dur=0.4[s];"
                   "[2:a]aresample=48000,aformat=channel_layouts=mono[x];[s][x]concat=n=2:v=0:a=1,apad[a]")
+        video_graph = f"[0:v]{vf},format=yuv420p[v]"
+        if bar:
+            ain += ["-i", str(strip)]
+            video_graph = f"[0:v]{vf}[m];[m][{3 if sound else 2}:v]overlay=0:{room},format=yuv420p[v]"
         run(["ffmpeg", "-y", "-v", "error", *vin, *ain,
-             "-filter_complex", f"[0:v]{vf}[v];{af}",
+             "-filter_complex", f"{video_graph};{af}",
              "-map", "[v]", "-map", "[a]", "-t", f"{length:.3f}",
              "-c:v", "libx264", "-preset", "medium", "-crf", "26", "-tune", "stillimage" if not sc.get("clip") else "film",
              "-c:a", "aac", "-b:a", "128k", "-ac", "1", str(part)])
@@ -201,17 +247,18 @@ def write_page(out: Path, sb: dict, cues: list) -> None:
         f'<li><button data-t="{a:.2f}">{vtt_time(a)[3:8]}</button><span>{esc(txt)}</span></li>'
         for a, _, txt in cues)
     notes = esc(sb.get("notes", ""))
+    logo = ""
+    if sb.get("brand", True):
+        data = base64.b64encode((BRAND_DIR / "logo-mark.png").read_bytes()).decode()
+        logo = f'<a class="logo" href="https://{SITE}"><img src="data:image/png;base64,{data}" alt="Taibo Maker Lab"></a>\n'
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <style>
-/* VOICE plain QA record. IDEA a screening-room card. PICTURE the video itself.
-   COLOUR near-black ground, amber accent. TYPE system sans. LAYOUT video, then transcript. */
-:root{{color-scheme:light dark;--bg:light-dark(#f6f6f4,#101114);--ink:light-dark(#16171a,#eceef2);--mute:light-dark(#5d616b,#a9adb8);--acc:#f2a93b;--line:light-dark(#dcdcd8,#2a2c31)}}
-:root[data-theme=light]{{color-scheme:light}}:root[data-theme=dark]{{color-scheme:dark}}
+:root{{color-scheme:dark;--bg:{BG};--ink:{TEXT};--mute:{TEXT_MUTED};--acc:{ACCENT};--line:{BORDER_STRONG}}}
 *{{box-sizing:border-box;min-width:0}}
-body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",Inter,sans-serif}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,"Segoe UI",sans-serif}}
 main{{max-width:1240px;margin:auto;padding:clamp(16px,3vw,40px)}}
 h1{{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 6px;text-wrap:balance}}
 .meta{{color:var(--mute);margin:0 0 20px}}.meta a{{color:inherit}}
@@ -221,8 +268,9 @@ li{{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}}
 button{{font:600 14px/1 ui-monospace,monospace;color:var(--ink);background:none;border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:36px;cursor:pointer;flex:none}}
 button:hover,button:focus-visible{{border-color:var(--acc);outline:none}}
 .notes{{color:var(--mute);margin-top:20px;white-space:pre-wrap}}
+.logo{{display:inline-block;margin-bottom:28px}}.logo img{{display:block;height:36px}}
 </style></head><body><main>
-<h1>{esc(title)}</h1>
+{logo}<h1>{esc(title)}</h1>
 <p class="meta">{esc(sb.get("subtitle", ""))}{" · " if pr_link and sb.get("subtitle") else ""}{pr_link}</p>
 <video id="v" controls preload="metadata" src="demo.mp4"><track kind="captions" src="demo.vtt" srclang="en" label="English" default></video>
 <ol>{rows}</ol>
