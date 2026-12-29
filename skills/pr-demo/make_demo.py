@@ -82,7 +82,20 @@ def paste_logo(img, name: str, x: int, y: int, height: int) -> None:
     img.paste(logo, (x, y), logo)
 
 
-def title_card(path: Path, title: str, subtitle: str, brand: bool) -> None:
+def paste_cover(img, cover: Path) -> int:
+    """Put the picture on the right of the title card and return its left edge."""
+    from PIL import Image, ImageDraw, ImageOps
+    pic = ImageOps.contain(Image.open(cover).convert("RGB"), (960, 800), Image.LANCZOS)
+    x, y = W - 100 - pic.width, (H - pic.height) // 2
+    big = Image.new("L", (pic.width * 4, pic.height * 4), 0)
+    ImageDraw.Draw(big).rounded_rectangle([0, 0, big.width - 1, big.height - 1], radius=80, fill=255)
+    img.paste(pic, (x, y), big.resize(pic.size, Image.LANCZOS))
+    ImageDraw.Draw(img).rounded_rectangle([x - 2, y - 2, x + pic.width + 1, y + pic.height + 1],
+                                          radius=22, outline=BORDER_STRONG, width=3)
+    return x
+
+
+def title_card(path: Path, title: str, subtitle: str, brand: bool, cover: Path | None = None) -> None:
     from PIL import Image, ImageDraw
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
@@ -92,11 +105,15 @@ def title_card(path: Path, title: str, subtitle: str, brand: bool) -> None:
     if brand:
         paste_logo(img, "logo-lockup.png", 148, 108, 136)
         d.text((160, H - 160), SITE, font=font("JetBrainsMono-500.ttf", 38), fill=TEXT_SOFT)
-    size = 104 if len(title) <= 32 else 84
-    f = font("Inter-700.ttf", size, title)
-    lines, step = wrap(d, title, f, W - 320), round(size * 1.12)
+    width = paste_cover(img, cover) - 240 if cover else W - 320
+    # Shrink the title until it fits between the logo and the site address.
+    for size in range(104 if len(title) <= 32 else 84, 43, -4):
+        f = font("Inter-700.ttf", size, title)
+        lines, step = wrap(d, title, f, width), round(size * 1.12)
+        if step * len(lines) <= 480 and all(d.textlength(x, font=f) <= width for x in lines):
+            break
     sub_font = font("JetBrainsMono-500.ttf", 34, subtitle)
-    subs = wrap(d, subtitle, sub_font, W - 320)
+    subs = wrap(d, subtitle, sub_font, width)
     y = (H - step * len(lines) - 50 * len(subs) - 30) // 2 + 20
     for line in lines:
         d.text((160, y), line, font=f, fill=TEXT)
@@ -116,6 +133,25 @@ def brand_strip(path: Path) -> None:
     paste_logo(img, "logo-mark.png", 28, 10, 54)
     d.text((W - 36, STRIP // 2 + 1), SITE, font=font("JetBrainsMono-500.ttf", 24), fill=TEXT_SOFT, anchor="rm")
     img.save(path)
+
+
+def cover_frame(sb: dict, base: Path, work: Path) -> Path | None:
+    """The title card's picture: the storyboard's "cover", else the first scene. Clips give their middle frame."""
+    first = sb["scenes"][0] if sb["scenes"] else {}
+    media = sb.get("cover", first.get("image") or first.get("clip"))
+    if not media:
+        return None
+    src = (base / media).resolve()
+    if not src.exists():
+        sys.exit(f"Cover: {src} not found")
+    seek = []
+    if src.suffix.lower() in (".mp4", ".mkv", ".webm", ".mov", ".avi"):
+        seek = ["-ss", str(sb.get("cover_at", duration(src) / 2))]
+    out = work / "cover.png"
+    run(["ffmpeg", "-y", "-v", "error", *seek, "-i", str(src), "-frames:v", "1", str(out)])
+    if not out.exists():
+        sys.exit(f"Cover: no frame in {src} at {seek[1:]}")
+    return out
 
 
 def wrap(d, text: str, f, width: int) -> list[str]:
@@ -170,7 +206,7 @@ def main() -> None:
     scenes = list(sb["scenes"])
     if sb.get("title"):
         card = work / "title.png"
-        title_card(card, sb["title"], sb.get("subtitle", ""), brand)
+        title_card(card, sb["title"], sb.get("subtitle", ""), brand, cover_frame(sb, base, work))
         scenes.insert(0, {"image": str(card), "full": True, "say": sb.get("intro", sb["title"])})
 
     parts, cues, t = [], [], 0.0

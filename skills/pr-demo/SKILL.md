@@ -50,6 +50,7 @@ Cut a clip: `ffmpeg -ss 00:01:12 -to 00:01:20 -i rec.mkv -an -c:v libx264 -crf 2
   "subtitle": "PR 80 · Windows, 1920×1080",
   "pr_url": "https://github.com/OWNER/REPO/pull/80",
   "intro": "PR 80 does X. Here's what changed.",
+  "cover": "resize.mp4",
   "voice": "af_heart",
   "scenes": [
     {"image": "home.png", "say": "One or two short sentences."},
@@ -63,9 +64,10 @@ One scene per thing to see. A still stays up as long as its line; a clip plays t
 
 ### Branding
 
-`make_demo.py` adds the taibo.ca look by itself: a dark title card with the Taibo Maker Lab logo, and a 72 px bar with the logo and `taibo.ca` under every scene.
+`make_demo.py` adds the taibo.ca look by itself: a dark title card with the Taibo Maker Lab logo and a picture of the change, and a 72 px bar with the logo and `taibo.ca` under every scene.
 
 - Don't draw a logo or your own title card into the media. Always set `title`, so the video opens on the logo.
+- Set `cover` to the image or clip that best shows what the video is about: the new screen or the end result, not a menu or an empty state. A clip gives its middle frame; `cover_at` picks another second. Without `cover`, the first scene is used. `"cover": false` leaves the picture out.
 - The bar takes its own space, so a 16:9 recording shrinks slightly and nothing gets covered.
 - `"brand": false` removes the logo and the bar. Use it only when the user asks for an unbranded video.
 
@@ -74,6 +76,7 @@ One scene per thing to see. A still stays up as long as its line; a clip plays t
 ```bash
 "$PY" "$DEMO/make_demo.py" storyboard.json
 ffmpeg -ss 5 -i out/demo.mp4 -frames:v 1 check.png   # check the logo bar and the recording before publishing
+ffmpeg -ss 1 -i out/demo.mp4 -frames:v 1 title.png   # check that the cover shows the change
 ```
 
 It writes `out/demo.mp4` (1080p, H.264 + AAC), `out/demo.vtt` (captions) and `out/index.html` (player, transcript with jump buttons, PR link, notes).
