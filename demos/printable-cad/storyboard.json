@@ -1,7 +1,10 @@
 {
+  "title": "printable-cad",
+  "subtitle": "Design rules for 3D-printed parts your agent writes as build123d code, so they print without supports and actually fit.",
+  "intro": "Printable CAD. A skill with design rules for 3D printed parts that your agent writes as build one two three d code.",
+  "cover": "slides/s5.png",
   "voice": "af_heart",
   "scenes": [
-    {"image": "slides/s1.png", "say": "Printable CAD. A skill with design rules for 3D printed parts that your agent writes as build one two three d code."},
     {"image": "slides/s2.png", "say": "Left alone, an agent models the part first and thinks about printing later. You get overhangs that need supports, holes drawn at the exact size so nothing fits, and joints that jam halfway in."},
     {"image": "slides/s3.png", "say": "The skill flips that. Pick the print orientation first. Split a part rather than support it. Use clearances that came from real prints, and print a small test coupon for anything tight."},
     {"image": "slides/s4.png", "say": "So when you ask for a wall bracket that holds a magnet and takes a screw, the agent starts with how it will sit on the printer, and sizes the pocket and the hole for a real fit."},

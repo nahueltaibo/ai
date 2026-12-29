@@ -13,7 +13,7 @@ skills=("$@")
 if [ ${#skills[@]} -eq 0 ]; then
   for sb in "$HERE"/*/storyboard.json; do skills+=("$(basename "$(dirname "$sb")")"); done
 fi
-# pr-demo shows the grocery-savings player page, so it goes last.
+# pr-demo shows the grocery-savings player page and poster, so it goes last.
 ordered=()
 for s in "${skills[@]}"; do [ "$s" = pr-demo ] || ordered+=("$s"); done
 for s in "${skills[@]}"; do [ "$s" = pr-demo ] && ordered+=("$s"); done
@@ -22,7 +22,8 @@ for skill in "${ordered[@]}"; do
   "$PY" "$DEMO/make_demo.py" "$HERE/$skill/storyboard.json" --out "$HERE/out/$skill"
   cp "$HERE/out/$skill/demo.mp4" "$HERE/out/$skill.mp4"
   cp "$HERE/out/$skill/demo.vtt" "$HERE/out/$skill.vtt"
-  ffmpeg -y -v error -i "$HERE/$skill/slides/s1.png" -vf scale=1280:-1 -q:v 4 "$HERE/out/$skill.jpg"
+  # The title card is the poster.
+  ffmpeg -y -v error -ss 1 -i "$HERE/out/$skill/demo.mp4" -frames:v 1 -vf scale=1280:-1 -q:v 4 "$HERE/out/$skill.jpg"
   # Stills the site shows in its before/after, if the demo made any.
   for f in before after; do
     if [ -f "$HERE/$skill/slides/$f.png" ]; then cp "$HERE/$skill/slides/$f.png" "$HERE/out/$skill-$f.png"; fi
