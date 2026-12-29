@@ -61,11 +61,19 @@ Cut a clip: `ffmpeg -ss 00:01:12 -to 00:01:20 -i rec.mkv -an -c:v libx264 -crf 2
 
 One scene per thing to see. A still stays up as long as its line; a clip plays to its end (`max_seconds`, default 60) and freezes if the line is longer. Leave out `title` to skip the title card. `"audio": "x.wav"` plays after the line, for changes you hear. Voices: `af_heart` (default), `af_bella`, `am_michael`, `bf_emma`, `bm_george`; `speed` defaults to 1.0. Say what changed in a user's words, and mention anything QA found broken.
 
+### Branding
+
+`make_demo.py` adds the taibo.ca look by itself: a dark title card with the Taibo Maker Lab logo, and a 72 px bar with the logo and `taibo.ca` under every scene.
+
+- Don't draw a logo or your own title card into the media. Always set `title`, so the video opens on the logo.
+- The bar takes its own space, so a 16:9 recording shrinks slightly and nothing gets covered.
+- `"brand": false` removes the logo and the bar. Use it only when the user asks for an unbranded video.
+
 ## 3. Build and check
 
 ```bash
 "$PY" "$DEMO/make_demo.py" storyboard.json
-ffmpeg -ss 5 -i out/demo.mp4 -frames:v 1 check.png   # look at a frame before publishing
+ffmpeg -ss 5 -i out/demo.mp4 -frames:v 1 check.png   # check the logo bar and the recording before publishing
 ```
 
 It writes `out/demo.mp4` (1080p, H.264 + AAC), `out/demo.vtt` (captions) and `out/index.html` (player, transcript with jump buttons, PR link, notes).
