@@ -1,7 +1,10 @@
 {
+  "title": "grocery-savings",
+  "subtitle": "Tells you where to do this week's shopping, from your own receipts, this week's flyers and the store sites.",
+  "intro": "Grocery savings. A skill that tells you where to do this week's shopping.",
+  "cover": "slides/s6.png",
   "voice": "af_heart",
   "scenes": [
-    {"image": "slides/s1.png", "say": "Grocery savings. A skill that tells you where to do this week's shopping."},
     {"image": "slides/s2.png", "say": "Ask a plain agent which store is cheapest and it guesses. It doesn't know what you paid last week, prices change every few days, and it forgets that a second store costs you a trip."},
     {"image": "slides/s3.png", "say": "This skill keeps your own price history. Send it a receipt photo and a script reads every line and remembers each product. It also checks this week's flyers and the store websites for the things you usually buy. Scripts do the matching and the math, so the same data always gives the same answer."},
     {"image": "slides/s4.png", "say": "After each receipt, it tells you what was cheaper elsewhere. Here, thirteen dollars, mostly on coffee at Harvest."},

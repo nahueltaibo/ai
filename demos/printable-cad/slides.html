@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" class="home"><head><meta charset="utf-8"><link rel="stylesheet" href="../slides.css">
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../slides.css">
 <style>
   .profile { width: 100%; height: 100%; }
-  .profile .part { fill: #17201c; }
-  .profile .bed { stroke: #56625c; stroke-width: 8; }
-  .profile .support { fill: url(#hatch); stroke: #b2463a; stroke-width: 3; }
-  .profile text { font: 600 30px Atkinson, sans-serif; fill: #56625c; }
-  .profile .bad { fill: #b2463a; } .profile .good { fill: #2f7d4f; }
+  .profile .part { fill: #b4b8bf; }
+  .profile .bed { stroke: #8a8f98; stroke-width: 8; }
+  .profile .support { fill: url(#hatch); stroke: #e5705f; stroke-width: 3; }
+  .profile text { font: 600 30px Inter, sans-serif; fill: #8a8f98; }
+  .profile .bad { fill: #e5705f; paint-order: stroke; stroke: #2a1512; stroke-width: 12px; } .profile .good { fill: #4cb782; }
   table { border-collapse: collapse; font-size: 34px; width: 100%; }
   td, th { text-align: left; padding: 16px 20px; border-bottom: 2px solid var(--line); }
   th { font-family: var(--display); font-size: 36px; }
@@ -14,13 +14,7 @@
   .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 60px; align-items: center; }
   .two .mermaid svg { width: 100%; height: auto; }
 </style></head><body>
-<svg width="0" height="0" style="position:absolute"><defs><pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#f6e3df"/><line x1="0" y1="0" x2="0" y2="16" stroke="#b2463a" stroke-width="5"/></pattern></defs></svg>
-
-<section class="slide title" id="s1">
-  <p class="plugin">At home</p>
-  <h1>printable-cad</h1>
-  <p class="lede">Design rules for 3D-printed parts your agent writes as build123d code, so they print without supports and actually fit.</p>
-</section>
+<svg width="0" height="0" style="position:absolute"><defs><pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#2a1512"/><line x1="0" y1="0" x2="0" y2="16" stroke="#e5705f" stroke-width="5"/></pattern></defs></svg>
 
 <section class="slide" id="s2">
   <h2>An agent models the part first, and thinks about printing later</h2>
@@ -100,7 +94,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>
-  mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables: { fontFamily: 'Atkinson', fontSize: '30px', primaryColor: '#f8faf6', primaryBorderColor: '#a8691b', lineColor: '#56625c', primaryTextColor: '#17201c' } });
+  mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables: { darkMode: true, fontFamily: 'Inter', fontSize: '30px', primaryColor: '#1c1d21', primaryBorderColor: '#f5a020', lineColor: '#8a8f98', primaryTextColor: '#f7f8f8', edgeLabelBackground: '#08090a' } });
   window.slidesReady = document.fonts.ready.then(() => mermaid.run({ querySelector: '.mermaid' }));
 </script>
 </body></html>

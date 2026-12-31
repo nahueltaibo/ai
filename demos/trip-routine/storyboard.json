@@ -1,7 +1,10 @@
 {
+  "title": "trip-routine",
+  "subtitle": "Runs the trip builder every night with nobody watching, fixes what broke, and leaves you a short report in the morning.",
+  "intro": "Trip routine. A skill that runs the trip builder every night with nobody watching, fixes what broke, and leaves you a short report in the morning.",
+  "cover": "slides/s5.png",
   "voice": "af_heart",
   "scenes": [
-    {"image": "slides/s1.png", "say": "Trip routine. A skill that runs the trip builder every night with nobody watching, fixes what broke, and leaves you a short report in the morning."},
     {"image": "slides/s2.png", "say": "Price tracking breaks quietly. A travel site changes its page and the scraper reads nothing, or a bot check blocks it. You notice days later, when there's a gap in the trend."},
     {"image": "slides/s3.png", "say": "Every night, this skill crawls each scheduled trip and reads how healthy each run was. When a parser breaks, it fixes it, adds a test that proves the fix, commits, and re-runs only that job. While the crawl runs, it explores one new travel site."},
     {"image": "slides/s4.png", "say": "It has hard rules. It never asks questions, it never changes your trip, it only commits with tests passing, it never pushes, and it stops after three hours."},

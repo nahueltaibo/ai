@@ -1,25 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../slides.css">
 <style>
-  .pr { font: 28px/1.5 system-ui, sans-serif; color: #1f2328; }
+  .pr { font: 28px/1.5 system-ui, sans-serif; color: #f0f6fc; }
   .pr h4 { font-size: 32px; margin: 0 0 12px; }
-  .pr .box { border: 1px solid #d1d9e0; border-radius: 10px; padding: 24px 28px; background: #fff; height: 100%; }
+  .pr .box { border: 1px solid #3d444d; border-radius: 10px; padding: 24px 28px; background: #0d1117; height: 100%; }
   .pr .check { display: flex; gap: 12px; align-items: center; }
   .pr .check i { width: 26px; height: 26px; border-radius: 5px; background: #1f6feb; display: inline-block; }
   .pr .video { position: relative; margin: 14px 0; border-radius: 8px; overflow: hidden; }
   .pr .video img { width: 100%; display: block; }
-  .pr .video::before { content: ""; position: absolute; inset: 0; background: rgba(23,32,28,.35); }
+  .pr .video::before { content: ""; position: absolute; inset: 0; background: rgba(8,9,10,.35); }
   .pr .video::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: translate(-30%, -50%); z-index: 1; border-left: 56px solid #fff; border-top: 34px solid transparent; border-bottom: 34px solid transparent; filter: drop-shadow(0 4px 10px rgba(0,0,0,.4)); }
-  .pr details { color: #59636e; }
+  .pr details { color: #9198a1; }
   .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 50px; align-items: start; }
   .split pre { font-size: 23px; }
 </style></head><body>
-
-<section class="slide title" id="s1">
-  <p class="plugin">Building software</p>
-  <h1>pr-demo</h1>
-  <p class="lede">Your agent records a short narrated video while it tests a pull request, and puts it at the top of the PR.</p>
-</section>
 
 <section class="slide" id="s2">
   <h2>"Tested locally" doesn't show a reviewer anything</h2>
@@ -75,7 +69,7 @@
     <div class="side before"><span class="tag">Without the skill</span>
       <div class="panel pr"><div class="box"><h4>Testing</h4><div class="check"><i></i> Tested locally</div><div class="check"><i></i> Window resizes correctly</div></div></div></div>
     <div class="side after"><span class="tag">With pr-demo</span>
-      <div class="panel pr"><div class="box"><h4>Demo</h4><div class="video"><img src="../grocery-savings/slides/s1.png" alt=""></div><details><summary>Transcript</summary></details></div></div></div>
+      <div class="panel pr"><div class="box"><h4>Demo</h4><div class="video"><img src="../out/grocery-savings.jpg" alt=""></div><details><summary>Transcript</summary></details></div></div></div>
   </div>
 </section>
 

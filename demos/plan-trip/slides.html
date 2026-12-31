@@ -1,16 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" class="home"><head><meta charset="utf-8"><link rel="stylesheet" href="../slides.css">
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../slides.css">
 <style>
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
   .two pre { font-size: 26px; }
   .mermaid svg { width: 100%; height: auto; max-height: 820px; }
 </style></head><body>
-
-<section class="slide title" id="s1">
-  <p class="plugin">At home</p>
-  <h1>plan-trip</h1>
-  <p class="lede">Plans and prices a whole trip, dates, flights and resort, for your actual family, then checks the best options by hand.</p>
-</section>
 
 <section class="slide" id="s2">
   <h2>Planning a family trip is a spreadsheet job</h2>
@@ -85,7 +79,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>
-  mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables: { fontFamily: 'Atkinson', fontSize: '26px', primaryColor: '#f8faf6', primaryBorderColor: '#a8691b', lineColor: '#56625c', primaryTextColor: '#17201c' } });
+  mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables: { darkMode: true, fontFamily: 'Inter', fontSize: '26px', primaryColor: '#1c1d21', primaryBorderColor: '#f5a020', lineColor: '#8a8f98', primaryTextColor: '#f7f8f8', edgeLabelBackground: '#08090a' } });
   window.slidesReady = document.fonts.ready.then(() => mermaid.run({ querySelector: '.mermaid' }));
 </script>
 </body></html>
